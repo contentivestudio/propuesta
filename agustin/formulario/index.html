@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Agustín Caravelli · Formulario de marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Layout: intro + 15 bloques en columna única, barra de progreso fija abajo */
+:root{
+  --bg:#0e0e0e; --surface:#171615; --line:#2a2826;
+  --fg:#f0ede8; --muted:#9c968d;
+  --orange:#F5A623; --lime:#B8E04A;
+  --display:"Archivo Black","Arial Black",Impact,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow","Segoe UI",Arial,sans-serif;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.05rem/1.55 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+main{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:64px;padding-block:56px 24px}
+.eyebrow{font:600 .82rem/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(2.4rem,7vw,4.2rem)}
+h1 span{color:var(--orange);display:block}
+h2{font-size:clamp(1.7rem,4.4vw,2.4rem)}
+p{margin:0}
+.muted{color:var(--muted)}
+header{display:flex;flex-direction:column;gap:20px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.how div{background:var(--bg);padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.how b{font:700 .78rem/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.how p{font-size:.93rem;color:var(--muted)}
+.who{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label.f{display:flex;flex-direction:column;gap:6px;font:600 .8rem/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+input[type=text],textarea{width:100%;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:12px;font:400 1rem/1.5 var(--body)}
+textarea{min-height:96px;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--orange)}
+textarea:disabled{opacity:.4}
+section.block{display:flex;flex-direction:column;gap:22px;scroll-margin-top:24px}
+.bhead{display:flex;flex-direction:column;gap:10px;border-top:2px solid var(--orange);padding-top:18px}
+.bhead .n{font:600 .85rem/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--orange);font-variant-numeric:tabular-nums}
+.q{display:flex;flex-direction:column;gap:10px}
+.q .t{font:600 1.08rem/1.4 var(--body)}
+.q .h{font-size:.92rem;color:var(--muted);margin-top:-4px}
+.unk{display:inline-flex;align-items:center;gap:8px;font-size:.92rem;color:var(--muted);cursor:pointer;align-self:flex-start}
+.unk input{appearance:none;width:18px;height:18px;border:1.5px solid var(--line);border-radius:4px;margin:0;cursor:pointer;flex:none}
+.unk input:checked{background:var(--lime);border-color:var(--lime)}
+.unk input:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+.q.answered .t::after{content:" ✓";color:var(--lime)}
+.files{background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.files b{font:700 .78rem/1 var(--cond);letter-spacing:.14em;text-transform:uppercase;color:var(--lime)}
+.files p{font-size:.92rem;color:var(--muted)}
+.send{background:var(--surface);border:1px solid var(--orange);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 20px;font:700 .95rem/1 var(--cond);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;border:1px solid var(--orange)}
+.btn.primary{background:var(--orange);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+.btn:hover,.btn:focus-visible{outline:none;border-color:var(--lime)}
+.btn.primary:hover,.btn.primary:focus-visible{background:var(--lime);border-color:var(--lime)}
+.hint{font-size:.92rem;color:var(--muted)}
+.hint a{color:var(--lime);font-weight:600}
+.contact{font-size:.92rem;color:var(--muted)}
+.contact b{color:var(--fg);user-select:all}
+footer{text-align:center;font:600 .8rem/1.4 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:rgba(14,14,14,.94);border-top:1px solid var(--line);backdrop-filter:blur(6px);
+  padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:14px}
+.track{flex:1;height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--lime);transition:width .3s}
+.pct{font:700 .95rem/1 var(--cond);letter-spacing:.06em;font-variant-numeric:tabular-nums;min-width:3.2em;text-align:right}
+.saved{font:600 .78rem/1 var(--cond);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--lime);color:var(--bg);padding:9px 16px;border-radius:999px;font:700 .9rem/1 var(--cond);letter-spacing:.06em;text-transform:uppercase;z-index:20}
+@media (max-width:640px){.how,.who{grid-template-columns:minmax(0,1fr)}.saved{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="eyebrow">Agustín Caravelli · RE/MAX Extremo</span>
+    <h1>Contanos de vos<span>a tu ritmo.</span></h1>
+    <p class="muted">Este formulario reúne todo lo que el equipo de Contentive necesita para hacer el diagnóstico y armar tu estrategia de contenido. Es largo a propósito: cuanto más nos cuentes, mejores van a ser los guiones y las campañas. No hay respuestas correctas, y no hace falta completarlo de una vez.</p>
+    <div class="how">
+      <div><b>Se guarda solo</b><p id="how1">Podés cerrarlo y volver cuando quieras desde este mismo dispositivo.</p></div>
+      <div><b>"Todavía no lo sé"</b><p>También es una respuesta válida y nos sirve.</p></div>
+      <div><b>Al final</b><p id="how3">Al terminar, nos mandás tus respuestas con un solo botón.</p></div>
+    </div>
+    <div class="who">
+      <label class="f" for="nombre">Tu nombre<input type="text" id="nombre" data-k="nombre" autocomplete="name"></label>
+      <label class="f" for="rol">Tu rol<input type="text" id="rol" data-k="rol"></label>
+    </div>
+  </header>
+
+  <div id="form"></div>
+
+  <section class="send" id="enviar">
+    <span class="eyebrow">Último paso</span>
+    <h2>Mandanos tus respuestas.</h2>
+    <p class="muted" id="sendp">Cuando sientas que terminaste, mandá tus respuestas al equipo de Contentive con el botón. Podés enviarlas aunque haya preguntas sin responder; si después te acordás de algo más, volvé a este mismo link y envialas otra vez.</p>
+    <div class="btns">
+      <button class="btn primary" type="button" id="wa">Enviar respuestas</button>
+      <button class="btn ghost" type="button" id="dl">Descargar PDF</button>
+    </div>
+    <p class="hint" id="shareHint">Se genera un PDF con todas tus respuestas, ordenadas, y le llega directo al equipo de Contentive.</p>
+    <p class="contact">Si algo falla, descargá el PDF y mandalo a <b>hola@contentivestudio.com</b></p>
+  </section>
+
+  <footer>Contentive Studio · Buenos Aires</footer>
+</main>
+
+<div class="bar" role="status" aria-live="polite">
+  <div class="bar-in">
+    <span class="saved" id="saved">Progreso guardado</span>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <span class="pct" id="pct">0%</span>
+  </div>
+</div>
+
+<script src="../../vendor/jspdf.umd.min.js" defer></script>
+<script>
+(function(){
+    var KEY='agustin-formulario-v1';
+  var FORM='agustin';
+  var BRAND='Agustín Caravelli';
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbxkrygBOYAqAyMrpWovfKFOuAsfE3vMZJDAbIyFPz4e63q2_IMVxQU1Mlbe0JP1Q364/exec';
+  var B=[
+ {
+  "t": "Vos y tu historia",
+  "d": "En tu rubro la gente le compra a una persona antes que a una marca. Necesitamos conocerte bien para que tu contenido suene a vos.",
+  "q": [
+   [
+    "¿Cómo llegaste al rubro inmobiliario y hace cuánto trabajás como asesor?"
+   ],
+   [
+    "¿Por qué elegiste RE/MAX y, dentro de RE/MAX, la oficina Extremo?"
+   ],
+   [
+    "¿A qué te dedicabas antes? ¿Qué te quedó de eso que hoy usás con tus clientes?"
+   ],
+   [
+    "¿Qué es lo que más te gusta de tu trabajo y qué es lo que menos te gusta?"
+   ],
+   [
+    "¿Hay alguna historia personal que explique cómo trabajás?",
+    "Algo que te pasó a vos o a tu familia con una propiedad, una venta que te marcó, un error del que aprendiste."
+   ],
+   [
+    "¿Cuál es la operación de la que estás más orgulloso? Contanos cómo fue.",
+    "Cómo llegó el propietario, qué problema tenía, qué hiciste distinto, cuánto tardó."
+   ],
+   [
+    "¿Qué tres palabras usarían tus clientes para describirte?"
+   ],
+   [
+    "Fuera del trabajo, ¿qué te gusta hacer? ¿Qué parte de tu vida personal estás dispuesto a mostrar en redes?",
+    "Familia, deporte, mascotas, barrio, hobbies. También decinos qué no querés mostrar."
+   ],
+   [
+    "¿Dónde te ves dentro de dos años?",
+    "Más operaciones, armar tu propio equipo, abrir oficina, especializarte en un tipo de propiedad."
+   ]
+  ]
+ },
+ {
+  "t": "Tu negocio hoy",
+  "d": "Con estos números medimos de dónde partimos y qué tan lejos podemos llegar. Todo queda entre vos y el equipo de Contentive.",
+  "q": [
+   [
+    "¿Cuántas propiedades tenés captadas hoy? ¿Cuántas en venta y cuántas en alquiler?"
+   ],
+   [
+    "Aproximadamente, ¿cuántas operaciones cerraste en los últimos 12 meses?",
+    "Ventas y alquileres por separado, si lo tenés."
+   ],
+   [
+    "¿Cuántas propiedades nuevas captás por mes, en promedio?"
+   ],
+   [
+    "¿Cuál es tu objetivo de captaciones y de cierres para los próximos 6 meses?"
+   ],
+   [
+    "Hoy, ¿de dónde vienen tus captaciones?",
+    "Referidos, conocidos, carteles, portales, redes, puerta a puerta, la oficina. Si podés, ordenalas de más a menos."
+   ],
+   [
+    "¿Qué porcentaje de tu trabajo es venta y qué porcentaje es alquiler? ¿Hacia dónde querés inclinarlo?"
+   ],
+   [
+    "¿Trabajás con tasaciones como puerta de entrada? ¿Cuántas hacés por mes y cuántas terminan en captación?"
+   ],
+   [
+    "¿Trabajás solo o tenés asistente, socio o equipo?"
+   ],
+   [
+    "¿En qué meses del año se mueve más el mercado para vos y en cuáles menos?"
+   ]
+  ]
+ },
+ {
+  "t": "Zona y propiedades",
+  "d": "Cuanto más concreta sea la zona, más fácil es posicionarte como el referente de ese lugar.",
+  "q": [
+   [
+    "¿En qué barrios o zonas trabajás? ¿Cuál es tu zona fuerte?"
+   ],
+   [
+    "¿Hay alguna zona donde quieras crecer y todavía no tengas presencia?"
+   ],
+   [
+    "¿Qué tipo de propiedades trabajás más?",
+    "Departamentos, casas, PH, terrenos, locales, oficinas, emprendimientos en pozo."
+   ],
+   [
+    "¿En qué rango de precios se mueven tus propiedades? ¿Querés subir o bajar ese rango?"
+   ],
+   [
+    "¿Hay algún tipo de propiedad o de operación en la que quieras especializarte?",
+    "Por ejemplo: propiedades con problemas de sucesión, inversores, primeras viviendas, casas grandes."
+   ],
+   [
+    "¿Qué sabés de tu zona que un vecino o un comprador no sabe?",
+    "Precios por m², obras que se vienen, calles que valen más, qué se vende rápido y qué no."
+   ],
+   [
+    "¿Hay propiedades tuyas que estén hace mucho tiempo sin moverse? ¿Por qué creés que pasa?"
+   ]
+  ]
+ },
+ {
+  "t": "El propietario que buscás",
+  "d": "Tu público principal son los propietarios con la propiedad estancada en otra inmobiliaria. Queremos entender cómo piensa esa persona.",
+  "q": [
+   [
+    "Describí al propietario ideal que querés captar.",
+    "Edad, situación familiar, por qué vende, en qué barrio vive, si es su vivienda o una inversión."
+   ],
+   [
+    "¿Por qué creés que una propiedad queda meses sin venderse en otra inmobiliaria?",
+    "Precio, fotos, poca difusión, mala atención, exclusividad mal trabajada."
+   ],
+   [
+    "¿Qué siente un propietario que tiene la propiedad publicada hace meses y no recibe ofertas?"
+   ],
+   [
+    "¿Qué frases repiten los propietarios cuando hablan con vos?",
+    "Las palabras tal cual las dicen nos sirven para los guiones."
+   ],
+   [
+    "¿Cuáles son las objeciones más comunes cuando le proponés trabajar con vos?",
+    "Por ejemplo: «ya estoy con otra inmobiliaria», «no quiero exclusividad», «la comisión es alta», «no quiero bajar el precio»."
+   ],
+   [
+    "¿Cómo respondés hoy a cada una de esas objeciones?"
+   ],
+   [
+    "¿Qué tiene que ver o escuchar un propietario para levantar el teléfono y escribirte?"
+   ],
+   [
+    "¿Hay propietarios que no querés captar? ¿Por qué?"
+   ],
+   [
+    "¿Cómo es el proceso de decisión? ¿Quién decide en la familia y cuánto tarda en decidir?"
+   ],
+   [
+    "¿Qué miedos tiene un propietario a la hora de vender?",
+    "Vender barato, que no aparezca nadie, problemas con papeles, mudarse sin tener otra casa."
+   ]
+  ]
+ },
+ {
+  "t": "Compradores e inquilinos",
+  "d": "Aunque el foco es captar propietarios, mostrar que traés compradores es lo que convence al que vende.",
+  "q": [
+   [
+    "¿Quién compra o alquila hoy las propiedades que trabajás?"
+   ],
+   [
+    "¿Qué preguntas te hacen siempre los compradores?"
+   ],
+   [
+    "¿Trabajás con inversores? ¿Qué buscan y qué les importa?"
+   ],
+   [
+    "¿Cómo te llegan hoy los compradores? ¿De qué portales o canales?"
+   ],
+   [
+    "¿Qué querés que las redes hagan por vos con los compradores?",
+    "Difundir propiedades, generar consultas, armar una base de interesados."
+   ]
+  ]
+ },
+ {
+  "t": "Competencia y diferencial",
+  "d": "Para que el propietario te elija, tiene que entender rápido por qué vos y no otro.",
+  "q": [
+   [
+    "¿Quiénes son tus competidores directos?",
+    "Otras inmobiliarias, otros asesores de RE/MAX, asesores de otras franquicias de tu zona."
+   ],
+   [
+    "¿Qué hacen bien esos competidores? ¿En qué fallan?"
+   ],
+   [
+    "¿Por qué un propietario debería sacar su propiedad de otra inmobiliaria y dártela a vos?",
+    "Lo más concreto posible."
+   ],
+   [
+    "¿Tenés un método o un plan de comercialización propio? Contanos paso a paso qué hacés cuando captás una propiedad."
+   ],
+   [
+    "¿Qué ofrecés que otros asesores no ofrecen?",
+    "Fotos profesionales, video, home staging, tasación, seguimiento semanal, informes."
+   ],
+   [
+    "¿Tenés resultados que puedas mostrar?",
+    "Propiedades que vendiste rápido, que otros no pudieron vender, precios logrados."
+   ],
+   [
+    "¿Tenés testimonios o reseñas de clientes? ¿Dónde están?",
+    "Google, WhatsApp, video, redes."
+   ],
+   [
+    "Además de los que nos mandaste, ¿qué otros asesores o cuentas del rubro seguís? ¿Qué te gusta de cada uno?",
+    "Argentina u otros países."
+   ],
+   [
+    "De esas cuentas de referencia, ¿qué no te gustaría copiar?"
+   ]
+  ]
+ },
+ {
+  "t": "RE/MAX y tu oficina",
+  "d": "Trabajar bajo una franquicia tiene reglas. Necesitamos conocerlas para no tener problemas.",
+  "q": [
+   [
+    "¿RE/MAX o tu oficina tienen reglas para las redes de los asesores?",
+    "Uso del logo, colores, frases prohibidas, aprobaciones, formato de publicaciones de propiedades."
+   ],
+   [
+    "¿La oficina te da material, capacitaciones o contenido para usar en tus redes?"
+   ],
+   [
+    "¿Tu oficina tiene redes propias? ¿Te comparten o te etiquetan?"
+   ],
+   [
+    "¿Qué herramientas te da RE/MAX?",
+    "CRM, portales, sistema de propiedades, programas de referidos."
+   ],
+   [
+    "¿Hay datos que no podés publicar?",
+    "Direcciones exactas, precios, nombres de propietarios, comisiones."
+   ],
+   [
+    "¿Hay otros asesores de tu oficina con los que trabajes en equipo o que puedan aparecer en tus videos?"
+   ],
+   [
+    "¿Querés que te veamos como «Agustín de RE/MAX» o como una marca personal que trabaja en RE/MAX?"
+   ]
+  ]
+ },
+ {
+  "t": "Tus redes hoy",
+  "d": "Partimos de lo que ya existe: qué funcionó, qué no y qué te frena.",
+  "files": "Accesos o capturas de las estadísticas de Instagram y TikTok de los últimos 90 días: pegá acá un link de Drive o decinos cómo nos las pasás.",
+  "q": [
+   [
+    "¿Qué cuentas tenés activas y con qué usuario?",
+    "Instagram, TikTok, Facebook, YouTube, LinkedIn, Google Business, portales con perfil propio."
+   ],
+   [
+    "¿Cuál es la red que más usás y cuál es la que te trae más consultas?"
+   ],
+   [
+    "¿Con qué frecuencia publicás hoy? ¿Cuánto tiempo le dedicás por semana a las redes?"
+   ],
+   [
+    "¿Qué publicaciones te funcionaron mejor? ¿Por qué creés que funcionaron?",
+    "Pegá links si los tenés."
+   ],
+   [
+    "¿Qué publicaste que no funcionó o que no te gustó cómo quedó?"
+   ],
+   [
+    "¿Alguna vez una publicación te trajo una captación o una operación? Contanos cuál."
+   ],
+   [
+    "¿Qué te frena hoy para publicar más seguido?",
+    "Falta de tiempo, de ideas, vergüenza a la cámara, no saber editar, no ver resultados."
+   ],
+   [
+    "¿Quién responde los mensajes y comentarios? ¿Cuánto tardás en contestar?"
+   ],
+   [
+    "¿Hiciste anuncios pagos alguna vez? ¿Cuánto invertiste y qué resultado tuviste?"
+   ],
+   [
+    "¿Tenés perfil de Google Business con reseñas?"
+   ]
+  ]
+ },
+ {
+  "t": "Cámara y producción",
+  "d": "Vos grabás y publicás. Los guiones tienen que adaptarse a cómo te sentís frente a la cámara y a lo que tenés a mano.",
+  "q": [
+   [
+    "¿Cómo te sentís hablando a cámara, del 1 al 10? ¿Qué te cuesta más?"
+   ],
+   [
+    "¿Preferís hablar a cámara, mostrar propiedades con voz en off o hacer videos sin hablar?"
+   ],
+   [
+    "¿Con qué grabás?",
+    "Celular (modelo), micrófono, trípode, luz, estabilizador."
+   ],
+   [
+    "¿Editás vos? ¿Con qué app?",
+    "CapCut, InShot, Instagram, otra."
+   ],
+   [
+    "¿Cuánto tiempo por semana podés dedicarle a grabar y publicar los 12 videos del mes?"
+   ],
+   [
+    "¿Qué días y horarios tenés libres para grabar?"
+   ],
+   [
+    "¿Dónde podés grabar?",
+    "Oficina, auto, propiedades, la calle, tu casa."
+   ],
+   [
+    "¿Te animás a grabar en la calle o con gente alrededor?"
+   ],
+   [
+    "¿Podés grabar dentro de las propiedades que tenés captadas? ¿Necesitás permiso del propietario?"
+   ],
+   [
+    "¿Hay alguien que te pueda ayudar a grabar?",
+    "Pareja, compañero de oficina, asistente."
+   ],
+   [
+    "¿Tenés material ya grabado que se pueda reutilizar?",
+    "Videos de propiedades, fotos, tours, entrevistas."
+   ]
+  ]
+ },
+ {
+  "t": "Personalidad y tono",
+  "d": "Si hablás igual en todos lados, la gente te reconoce y confía.",
+  "q": [
+   [
+    "Si tus redes fueran una persona, ¿cómo las describirías en tres palabras?"
+   ],
+   [
+    "¿Qué tres cosas nunca querés parecer en redes?",
+    "Vendedor insistente, agrandado, poco serio, aburrido."
+   ],
+   [
+    "¿Más experto y técnico, o más cercano y del barrio?"
+   ],
+   [
+    "¿El humor tiene lugar en tu contenido? ¿Hasta dónde?"
+   ],
+   [
+    "¿Hay palabras, muletillas o frases que usás siempre y que te identifican?"
+   ],
+   [
+    "¿Hay temas que no querés tocar?",
+    "Política, economía, críticas a otras inmobiliarias, precios."
+   ],
+   [
+    "¿Tenés una frase o una idea que resuma cómo trabajás?"
+   ]
+  ]
+ },
+ {
+  "t": "Temas y contenido",
+  "d": "De acá salen los guiones. Cuantos más temas y casos nos des, más rico va a ser el calendario.",
+  "q": [
+   [
+    "¿Qué temas dominás y podrías explicar sin preparar nada?",
+    "Tasación, documentación, sucesiones, créditos, impuestos, escrituración, alquileres."
+   ],
+   [
+    "¿Qué errores comete la gente cuando vende o alquila sin asesor?"
+   ],
+   [
+    "¿Qué mitos del mercado inmobiliario te gustaría derribar?"
+   ],
+   [
+    "¿Qué noticias o cambios del mercado actual te preguntan tus clientes?",
+    "Créditos hipotecarios, ley de alquileres, precios en dólares, impuestos."
+   ],
+   [
+    "¿Tenés casos reales que se puedan contar en un video, aunque sea sin nombres?"
+   ],
+   [
+    "¿Te animarías a mostrar el detrás de escena de tu trabajo?",
+    "Una tasación, una visita, una firma, un día completo."
+   ],
+   [
+    "¿Algún propietario o comprador satisfecho se animaría a grabar un testimonio?"
+   ],
+   [
+    "¿Hay formatos que te gustaría probar?",
+    "Recorridos de propiedades, consejos, preguntas y respuestas, antes y después, tendencias, en vivo."
+   ],
+   [
+    "¿Qué fechas importantes tenemos que tener en cuenta en el calendario?",
+    "Lanzamientos, eventos de la oficina, aniversarios, fechas del rubro, vacaciones tuyas."
+   ]
+  ]
+ },
+ {
+  "t": "Captación y proceso comercial",
+  "d": "El contenido trae consultas. Lo que pase después define si se convierten en captaciones.",
+  "q": [
+   [
+    "Cuando un propietario te escribe, ¿qué pasa después? Contanos el paso a paso hasta que firma.",
+    "Primer mensaje, llamada, visita, tasación, propuesta, autorización."
+   ],
+   [
+    "¿Tenés WhatsApp Business? ¿Usás respuestas rápidas, catálogo o etiquetas?"
+   ],
+   [
+    "¿Registrás tus consultas en algún lado?",
+    "CRM de RE/MAX, planilla, cuaderno, nada."
+   ],
+   [
+    "¿Cuántas consultas de propietarios recibís hoy por mes y cuántas se convierten en captación?"
+   ],
+   [
+    "¿Tenés algún material para mandarle a un propietario interesado?",
+    "Presentación, dossier, plan de marketing, casos de éxito."
+   ],
+   [
+    "¿Trabajás en exclusiva? ¿Cómo convencés a un propietario de dártela?"
+   ],
+   [
+    "¿Tenés base de contactos de clientes anteriores? ¿Les hacés seguimiento?"
+   ],
+   [
+    "¿Cómo querés que la gente te contacte desde las redes?",
+    "Mensaje directo, WhatsApp, formulario, llamada."
+   ]
+  ]
+ },
+ {
+  "t": "Publicidad",
+  "d": "Las campañas pagas quedan para una etapa posterior, pero conviene definir desde ahora a dónde apuntan.",
+  "q": [
+   [
+    "Cuando activemos anuncios, ¿qué querés lograr primero?",
+    "Consultas de propietarios, difusión de propiedades, seguidores de la zona."
+   ],
+   [
+    "¿Qué presupuesto mensual imaginás para anuncios cuando llegue el momento?"
+   ],
+   [
+    "¿Tenés administrador comercial de Meta (Business Manager) y una cuenta publicitaria a tu nombre?"
+   ],
+   [
+    "¿La oficina o RE/MAX invierten en publicidad que te beneficie? ¿Tenés que coordinar con ellos?"
+   ]
+  ]
+ },
+ {
+  "t": "Objetivos y métricas",
+  "d": "El acuerdo es medir todo. Vos aportás los datos de consultas y captaciones; nosotros, los de las redes.",
+  "q": [
+   [
+    "Dentro de tres meses, ¿qué tendría que haber pasado para que digas que funcionó?"
+   ],
+   [
+    "¿Y dentro de seis meses?"
+   ],
+   [
+    "¿Qué número te importa más?",
+    "Consultas de propietarios, captaciones, tasaciones, cierres, seguidores, visualizaciones."
+   ],
+   [
+    "¿Cómo vas a registrar las consultas y captaciones que lleguen por redes? ¿Te sirve una planilla compartida?"
+   ],
+   [
+    "¿Nos podés dar acceso a las estadísticas de tus cuentas para medir?"
+   ],
+   [
+    "¿Qué te preocupa de este proceso? ¿Qué te haría abandonar?"
+   ]
+  ]
+ },
+ {
+  "t": "Forma de trabajo",
+  "d": "Fechas, tiempos y canales definen el ritmo del trabajo.",
+  "q": [
+   [
+    "¿Cómo preferís recibir el plan mensual y los guiones?",
+    "PDF, Google Docs, Notion, WhatsApp."
+   ],
+   [
+    "¿Qué día de la semana te queda mejor para la revisión semanal?"
+   ],
+   [
+    "¿Hay alguien más que tenga que aprobar el contenido antes de publicar?",
+    "Tu broker, la oficina, un socio."
+   ],
+   [
+    "¿Hay algo que no te hayamos preguntado y que creas que tenemos que saber?"
+   ]
+  ]
+ }
+];
+
+  var store={},ts={},dirty={};
+  try{store=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){store={};}
+  try{ts=JSON.parse(localStorage.getItem(KEY+'-t')||'{}')||{};}catch(e){ts={};}
+  try{dirty=JSON.parse(localStorage.getItem(KEY+'-d')||'{}')||{};}catch(e){dirty={};}
+  var savedEl=document.getElementById('saved');
+  function setStatus(t){savedEl.textContent=t;}
+
+  function base(k){return k.replace(/_u$/,'');}
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(store));localStorage.setItem(KEY+'-t',JSON.stringify(ts));localStorage.setItem(KEY+'-d',JSON.stringify(dirty));return true;}catch(e){return false;}}
+  var saveT;
+  function saveLocal(){clearTimeout(saveT);saveT=setTimeout(function(){var ok=persist();if(!ENDPOINT)setStatus(ok?'Progreso guardado':'Sin guardado automático');},300);}
+
+  function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+  /* Registro de campos: clave, orden y texto de la pregunta (lo que llega a la planilla) */
+  var META=[{k:'nombre',ord:1,b:'Datos',p:'Tu nombre'},{k:'rol',ord:2,b:'Datos',p:'Tu rol'}];
+  var form=document.getElementById('form'),html='',total=0;
+  B.forEach(function(b,i){
+    var n=i+1;
+    html+='<section class="block" id="b'+n+'"><div class="bhead"><span class="n">'+n+' de '+B.length+'</span><h2>'+esc(b.t)+'</h2><p class="muted">'+esc(b.d)+'</p></div>';
+    b.q.forEach(function(q,j){
+      var id='q'+n+'_'+(j+1); total++;
+      META.push({k:id,ord:n*100+j+1,b:n+'. '+b.t,p:q[0]});
+      html+='<div class="q" data-q="'+id+'"><label class="t" for="'+id+'">'+esc(q[0])+'</label>'+(q[1]?'<p class="h">'+esc(q[1])+'</p>':'')+
+        '<textarea id="'+id+'" data-k="'+id+'"></textarea>'+
+        '<label class="unk"><input type="checkbox" id="'+id+'_u" data-u="'+id+'">Todavía no lo sé</label></div>';
+    });
+    if(b.files){var fid='f'+n;META.push({k:fid,ord:n*100+50,b:n+'. '+b.t,p:'Archivos y links: '+b.files});html+='<div class="files"><b>Archivos y links</b><p>'+esc(b.files)+'</p><textarea id="'+fid+'" data-k="'+fid+'" placeholder="https://"></textarea></div>';}
+    html+='</section>';
+  });
+  form.innerHTML=html;
+  var metaBy={};META.forEach(function(m){metaBy[m.k]=m;});
+
+  /* Respuestas de una versión anterior (sin fecha): se toman como cargadas ahora para que suban */
+  Object.keys(store).forEach(function(k){var b=base(k);if(metaBy[b]&&!ts[b]&&(store[k]===true||String(store[k]).trim())){ts[b]=Date.now();dirty[b]=ts[b];}});
+
+  function itemFor(k){var m=metaBy[k];return {k:k,ord:m.ord,bloque:m.b,pregunta:m.p,valor:store[k]||'',unk:!!store[k+'_u'],ts:ts[k]||0};}
+  function touch(k){ts[k]=Date.now();dirty[k]=ts[k];saveLocal();refresh();schedulePush(1500);}
+
+  /* Guardado en línea */
+  var inflight=false,pushT;
+  function schedulePush(d){clearTimeout(pushT);pushT=setTimeout(push,d);}
+  function pending(){return Object.keys(dirty).length;}
+  function push(){
+    if(!ENDPOINT||inflight||!pending())return;
+    inflight=true;setStatus('Guardando…');
+    var sent=Object.keys(dirty).filter(function(k){return metaBy[k];}).map(itemFor);
+    fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'save',form:FORM,items:sent})})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(!j||!j.ok)throw new Error('save');
+        sent.forEach(function(it){if(dirty[it.k]===it.ts)delete dirty[it.k];});
+        persist();
+        if(pending()){setStatus('Guardando…');schedulePush(500);}else setStatus('Guardado en línea');
+      })
+      .catch(function(){setStatus('Guardado en este dispositivo');schedulePush(15000);})
+      .then(function(){inflight=false;});
+  }
+  window.addEventListener('pagehide',function(){
+    if(!ENDPOINT||!pending()||!navigator.sendBeacon)return;
+    var sent=Object.keys(dirty).filter(function(k){return metaBy[k];}).map(itemFor);
+    try{navigator.sendBeacon(ENDPOINT,new Blob([JSON.stringify({action:'save',form:FORM,items:sent})],{type:'text/plain;charset=utf-8'}));}catch(e){}
+  });
+  window.addEventListener('online',function(){schedulePush(500);});
+
+  function apply(it){
+    var k=it.k,el=document.getElementById(k);
+    store[k]=it.valor||'';ts[k]=it.ts||0;
+    if(it.unk)store[k+'_u']=true;else delete store[k+'_u'];
+    if(el)el.value=store[k];
+    var cb=document.getElementById(k+'_u');
+    if(cb){cb.checked=!!it.unk;el.disabled=!!it.unk;}
+  }
+  function pull(){
+    if(!ENDPOINT)return;
+    setStatus('Cargando…');
+    fetch(ENDPOINT+'?action=load&form='+encodeURIComponent(FORM))
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(!j||!j.ok)throw new Error('load');
+        var onServer={};
+        (j.items||[]).forEach(function(it){
+          if(!metaBy[it.k])return;
+          onServer[it.k]=1;
+          var local=ts[it.k]||0,remote=it.ts||0;
+          if(remote>local)apply(it);
+          else if(local>remote)dirty[it.k]=local;
+        });
+        META.forEach(function(m){if(!onServer[m.k]&&!(m.k in dirty))dirty[m.k]=ts[m.k]||0;});
+        persist();refresh();
+        setStatus('Guardado en línea');
+        schedulePush(300);
+      })
+      .catch(function(){setStatus('Guardado en este dispositivo');schedulePush(15000);});
+  }
+
+  function refresh(){
+    var done=0;
+    document.querySelectorAll('.q').forEach(function(el){
+      var id=el.getAttribute('data-q'),ok=!!(store[id]&&store[id].trim())||!!store[id+'_u'];
+      el.classList.toggle('answered',ok); if(ok) done++;
+    });
+    var p=Math.round(done/total*100);
+    document.getElementById('fill').style.width=p+'%';
+    document.getElementById('pct').textContent=p+'%';
+  }
+  document.querySelectorAll('[data-k]').forEach(function(el){
+    var k=el.getAttribute('data-k'); if(store[k]) el.value=store[k];
+    el.addEventListener('input',function(){store[k]=el.value;touch(k);});
+  });
+  document.querySelectorAll('[data-u]').forEach(function(cb){
+    var k=cb.getAttribute('data-u'),ta=document.getElementById(k);
+    cb.checked=!!store[k+'_u']; ta.disabled=cb.checked;
+    cb.addEventListener('change',function(){store[k+'_u']=cb.checked;ta.disabled=cb.checked;touch(k);});
+  });
+
+  function toast(m){var d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove();},2400);}
+
+  /* PDF con todas las preguntas y respuestas, armado en el dispositivo */
+  var BASE='../../vendor/',fonts=null,fontsP=null;
+  function b64(buf){var a=new Uint8Array(buf),s='',n=0x8000;for(var i=0;i<a.length;i+=n)s+=String.fromCharCode.apply(null,a.subarray(i,i+n));return btoa(s);}
+  function getFonts(){
+    if(fonts)return Promise.resolve(fonts);
+    if(!fontsP){
+      fontsP=Promise.all(['DejaVuSans.ttf','DejaVuSans-Bold.ttf'].map(function(f){
+        return fetch(BASE+f).then(function(r){if(!r.ok)throw new Error(f);return r.arrayBuffer();});
+      })).then(function(r){fonts={n:b64(r[0]),b:b64(r[1])};return fonts;},function(e){fontsP=null;throw e;});
+    }
+    return fontsP;
+  }
+  setTimeout(function(){getFonts().catch(function(){});},2500);
+
+  function makePDF(){
+    var doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});
+    doc.addFileToVFS('DejaVuSans.ttf',fonts.n);doc.addFont('DejaVuSans.ttf','DejaVu','normal');
+    doc.addFileToVFS('DejaVuSans-Bold.ttf',fonts.b);doc.addFont('DejaVuSans-Bold.ttf','DejaVu','bold');
+    var W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight(),M=54,CW=W-2*M,y=M;
+    var OR=[217,122,14],INK=[20,20,20],GR=[120,116,110];
+    function lines(txt,size,style){doc.setFont('DejaVu',style);doc.setFontSize(size);return doc.splitTextToSize(txt,CW);}
+    function put(ls,size,style,col){
+      doc.setFont('DejaVu',style);doc.setFontSize(size);doc.setTextColor(col[0],col[1],col[2]);
+      var lh=size*1.45;
+      ls.forEach(function(l){if(y+lh>H-M){doc.addPage();y=M;}doc.text(l,M,y+size);y+=lh;});
+    }
+    function item(qt,at,col){
+      var ql=lines(qt,10.5,'bold'),al=lines(at,10.5,'normal'),lh=10.5*1.45;
+      if(y+ql.length*lh+Math.min(2,al.length)*lh>H-M){doc.addPage();y=M;}
+      put(ql,10.5,'bold',INK);y+=2;put(al,10.5,'normal',col);y+=10;
+    }
+    var done=0;
+    B.forEach(function(b,i){b.q.forEach(function(q,j){var id='q'+(i+1)+'_'+(j+1);if((store[id]&&store[id].trim())||store[id+'_u'])done++;});});
+
+    put(['CONTENTIVE STUDIO · FORMULARIO DE MARCA'],8.5,'bold',OR);y+=2;
+    put([BRAND],26,'bold',INK);y+=4;
+    var meta=[];
+    if(store.nombre&&store.nombre.trim())meta.push('Nombre: '+store.nombre.trim());
+    if(store.rol&&store.rol.trim())meta.push('Rol: '+store.rol.trim());
+    meta.push('Fecha: '+new Date().toLocaleDateString('es-AR'));
+    meta.push(done+' de '+total+' preguntas respondidas');
+    meta.forEach(function(m){put(lines(m,10,'normal'),10,'normal',GR);});
+
+    B.forEach(function(b,i){
+      var n=i+1;y+=16;
+      if(y+70>H-M){doc.addPage();y=M;}
+      put([n+'. '+b.t],15,'bold',OR);
+      doc.setDrawColor(OR[0],OR[1],OR[2]);doc.setLineWidth(1);doc.line(M,y,W-M,y);y+=12;
+      b.q.forEach(function(q,j){
+        var id='q'+n+'_'+(j+1),unk=!!store[id+'_u'],a=(store[id]||'').trim();
+        item(q[0],unk?'Todavía no lo sé':(a||'Sin responder'),(unk||!a)?GR:INK);
+      });
+      if(b.files){var f=(store['f'+n]||'').trim();if(f)item('Archivos y links',f,INK);}
+    });
+
+    var pages=doc.getNumberOfPages();
+    for(var p=1;p<=pages;p++){
+      doc.setPage(p);doc.setFont('DejaVu','normal');doc.setFontSize(8);doc.setTextColor(GR[0],GR[1],GR[2]);
+      doc.text('Contentive Studio · Buenos Aires  —  '+p+' / '+pages,W/2,H-28,{align:'center'});
+    }
+    return doc.output('blob');
+  }
+  function fileName(){var who=(store.nombre||'').trim().replace(/[\\\/:*?"<>|]+/g,'');return BRAND+' - Formulario de marca'+(who?' - '+who:'')+'.pdf';}
+  function download(blob,name){
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},4000);
+  }
+  var hint=document.getElementById('shareHint'),SENT=KEY+'-sent';
+  function showSent(){
+    var t=0;try{t=+localStorage.getItem(SENT)||0;}catch(e){}
+    if(t){var d=new Date(t);hint.textContent='Enviado el '+d.toLocaleDateString('es-AR')+' a las '+d.toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false})+'. Si después te acordás de algo más, completalo y volvé a enviar.';}
+  }
+  showSent();
+  function doneCount(){var c=0;B.forEach(function(b,i){b.q.forEach(function(q,j){var id='q'+(i+1)+'_'+(j+1);if((store[id]&&store[id].trim())||store[id+'_u'])c++;});});return c;}
+  var busy=false;
+  function prepare(){
+    if(!window.jspdf)return Promise.reject(new Error('jspdf'));
+    return getFonts().then(function(){return makePDF();});
+  }
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  /* Si la respuesta del envío no se puede leer, se consulta si el script lo registró */
+  function verify(id,n){
+    return fetch(ENDPOINT+'?action=sent&id='+encodeURIComponent(id)).then(function(r){return r.json();}).then(function(j){
+      if(j&&j.sent)return true;
+      if(n>=5)return false;
+      return wait(2000).then(function(){return verify(id,n+1);});
+    },function(){
+      if(n>=5)return false;
+      return wait(2000).then(function(){return verify(id,n+1);});
+    });
+  }
+  document.getElementById('wa').addEventListener('click',function(){
+    if(busy)return;busy=true;var btn=this,label=btn.textContent;btn.textContent='Enviando…';hint.textContent='Preparando tu PDF…';
+    function end(){busy=false;btn.textContent=label;}
+    var sid=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+    function ok(){try{localStorage.setItem(SENT,String(Date.now()));}catch(e){}showSent();toast('Enviado. ¡Gracias!');}
+    function fail(){hint.textContent='No pudimos confirmar el envío. Tocá "Descargar PDF" y mandalo a hola@contentivestudio.com.';}
+    push();
+    prepare().then(function(blob){
+      return blob.arrayBuffer().then(b64).then(function(pdf){
+        hint.textContent='Enviando…';
+        var body=JSON.stringify({action:'pdf',form:FORM,id:sid,name:fileName(),quien:(store.nombre||'').trim(),rol:(store.rol||'').trim(),resp:doneCount()+' de '+total,pdf:pdf});
+        return fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body}).then(function(r){return r.json();}).then(function(j){return !!(j&&j.ok);},function(){return false;});
+      });
+    }).then(function(sent){
+      if(sent)return true;
+      hint.textContent='Confirmando el envío…';
+      return verify(sid,0);
+    },function(){return false;}).then(function(done){if(done)ok();else fail();}).then(end,end);
+  });
+  document.getElementById('dl').addEventListener('click',function(){
+    prepare().then(function(blob){download(blob,fileName());toast('PDF descargado');}).catch(function(){toast('No pudimos generar el PDF. Probá de nuevo.');});
+  });
+
+  if(ENDPOINT){
+    document.getElementById('how1').textContent='Tus respuestas se guardan solas y las podés retomar cuando quieras, desde cualquier dispositivo.';
+  }
+  refresh();
+  pull();
+  if(!ENDPOINT)setStatus('Progreso guardado');
+})();
+</script>
+</body>
+</html>

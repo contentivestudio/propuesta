@@ -55,9 +55,9 @@ section.s{padding:88px 0 0}
 .group{margin:8px 0 2px;font-size:13px;font-weight:700;letter-spacing:.1em;color:#4A5568}
 .note{background:#E6F2FB;border-radius:18px;padding:18px 20px;font-size:16px;color:#2D3748;line-height:1.55}
 .note b{color:#0E2A47}
-.future{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.future{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .fcard{background:#FFFFFF;border:1px solid #DCE7F1;border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
-.fcard .th{aspect-ratio:16/8;background:#FFF6DB;overflow:hidden}
+.fcard .th{aspect-ratio:16/10;background:#FFF6DB;overflow:hidden}
 .fcard .th img{width:100%;height:100%;object-fit:cover;object-position:top}
 .fcard .tx{padding:22px 24px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
 .fcard p{margin:0;font-size:16px;color:#2D3748}
@@ -75,13 +75,13 @@ section.s{padding:88px 0 0}
 .rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 36px;font-size:16px;color:#2D3748}
 .rules p{margin:0}
 .rules b{color:#0E2A47}
-.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
+.pillars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;position:relative}
 .pillar{background:#163A5E;border-radius:22px;padding:26px}
 .pillar h3{color:#FFFFFF}
 .pillar p{margin:0 0 10px;font-size:15px}
 .pillar p:last-child{margin:0}
 .pillar .why-l{color:#7FD3F7;font-weight:700}
-.timeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;position:relative;margin-top:28px}
+.timeline{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;position:relative;margin-top:14px}
 .tm-i{background:#FFFFFF;border-radius:18px;padding:18px;color:#0E2A47}
 .tm-i b{display:block;font-size:13px;letter-spacing:.1em;color:#1F6FBF;margin-bottom:8px}
 .tm-i p{margin:0;font-size:15px;line-height:1.45;color:#2D3748}
@@ -240,8 +240,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <div class="fcard"><div class="th"><img src="img/thumb-portada-completa.jpg" alt="Portada completa"></div><div class="tx"><h3>Portada completa</h3><p>Buscador por síntoma, "entrá por lo que te pasa", guías por ambiente y banda del informe semanal.</p><p><b>Por qué:</b> la gente no busca "deshumidificador", busca su problema. Entrar por el síntoma acorta el camino a la nota justa.</p><a class="go" href="portada-completa.html">Ver cómo se vería →</a></div></div>
 <div class="fcard"><div class="th"><img src="img/thumb-nota-completa.jpg" alt="Nota completa"></div><div class="tx"><h3>Nota completa</h3><p>Índice con tiempo de lectura, explicación visual de "por qué pasa", "qué revisar" en tarjetas, video destacado y notas relacionadas.</p><p><b>Por qué:</b> la nota se recorre más rápido y la persona sigue leyendo dentro del sitio.</p><a class="go" href="nota-completa.html">Ver cómo se vería →</a></div></div>
 <div class="fcard"><div class="th"><img src="img/thumb-informe.jpg" alt="Plantilla del informe semanal"></div><div class="tx"><h3>Plantilla propia del informe semanal</h3><p>Indicadores de la semana, gráfico día por día, ambiente y pregunta de la semana, y suscripción.</p><p><b>Por qué:</b> da un motivo para volver cada lunes y suma contenido nuevo, que buscadores e IA tienen en cuenta.</p><a class="go" href="informe.html">Ver cómo se vería →</a></div></div>
-<div class="fcard"><div class="th" style="display:flex;align-items:center;justify-content:center;gap:18px;background:#E6F2FB"><img src="img/ol12.webp" alt="" style="height:78%;width:auto;object-fit:contain;border-radius:14px"><img src="img/ol20.webp" alt="" style="height:86%;width:auto;object-fit:contain;border-radius:14px"></div><div class="tx"><h3>Íconos propios e imagen para compartir</h3><p>Un set de íconos de Seklou y una plantilla de imagen destacada para cada nota.</p><p><b>Por qué:</b> cuando la nota se comparte por WhatsApp o en redes, el link se ve cuidado y reconocible.</p></div></div>
 </div>
+<p class="note" style="margin:18px 0 0">Los <b>íconos propios</b> y la <b>imagen para compartir cada nota</b> se resuelven dentro del universo de marca que ya estamos desarrollando, para que el blog use los mismos recursos que el resto de Seklou.</p>
 </div>
 </section>
 
@@ -250,22 +250,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <div class="dark">
 <div class="ring" aria-hidden="true" style="width:380px;height:380px;right:-140px;top:-190px;border-width:36px"></div>
 <span class="stage-tag t3" style="position:relative">PRÓXIMO PROYECTO · ENERO 2027</span>
-<h2 style="position:relative;max-width:820px">Newsletter y campañas planificadas</h2>
+<h2 style="position:relative;max-width:820px">Newsletter mensual con base de datos propia</h2>
 <p style="position:relative;font-size:18px;max-width:760px;margin:0 0 32px">Las notas del blog son contenido que ya existe. Con una base de datos propia se convierten en un canal directo con los clientes, que funciona en paralelo a las redes y no depende del algoritmo.</p>
 <div class="pillars">
 <div class="pillar"><h3>Newsletter mensual por mail</h3><p>Cada mes llega a los clientes la nota del mes, el dato, el modelo recomendado para la temporada y una pregunta real de la comunidad.</p><p><span class="why-l">Por qué:</span> reutiliza lo que ya produce el blog y mantiene a Seklou presente entre compra y compra, también para recomendarlo o sumarse al programa de afiliados.</p></div>
 <div class="pillar"><h3>Base de datos propia, con permiso</h3><p>Se arma con quienes compran en la web, piden cotización en la landing o escriben por WhatsApp, siempre con su consentimiento.</p><p><span class="why-l">Mercado Libre:</span> no permite usar los datos de sus compradores para enviar publicidad. Para sumarlos, proponemos una tarjeta con QR que viaja con el equipo, para registrar la garantía y recibir consejos de uso.</p></div>
-<div class="pillar"><h3>Campañas con meses de anticipación</h3><p>Cada fecha importante se planifica con tiempo y sale completa: newsletter, historias, posteos y videos, coordinados entre sí.</p><p><span class="why-l">Por qué:</span> llegar a cada fecha con todo listo vende más que reaccionar la semana anterior.</p></div>
 </div>
+<p style="position:relative;margin:28px 0 0;font-size:16px;font-weight:700;color:#FFFFFF">Los envíos del año, coordinados con el plan de redes</p>
 <div class="timeline">
-<div class="tm-i hl"><b>ENERO</b><p>Base de datos, diseño del newsletter y calendario del año.</p></div>
+<div class="tm-i hl"><b>ENERO</b><p>Base de datos, diseño del newsletter y calendario de envíos.</p></div>
 <div class="tm-i"><b>MARZO</b><p>"Antes del invierno": arranca la temporada de humedad.</p></div>
 <div class="tm-i"><b>MAYO</b><p>Hot Sale.</p></div>
 <div class="tm-i"><b>JUNIO</b><p>Día del Padre y pico de frío y condensación.</p></div>
 <div class="tm-i"><b>OCTUBRE</b><p>Día de la Madre.</p></div>
 <div class="tm-i"><b>NOVIEMBRE</b><p>CyberMonday y Black Friday.</p></div>
 </div>
-<p style="position:relative;margin:18px 0 0;font-size:15px">Cada campaña se prepara dos meses antes. Es un proyecto aparte, para arrancar en enero.</p>
+<p style="position:relative;margin:18px 0 0;font-size:15px">Cada envío especial se prepara con dos meses de anticipación. Es un proyecto aparte, para arrancar en enero.</p>
 </div>
 </div>
 </section>

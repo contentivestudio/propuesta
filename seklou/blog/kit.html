@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Blog Seklou · Kit de bloques (boceto)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+
+img{max-width:100%}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+details[open] .sign{transform:rotate(45deg)}
+.sign{transition:transform .2s}
+.pill-back{position:fixed;left:16px;bottom:16px;z-index:60;background:#0E2A47;color:#FFFFFF!important;font-family:'Google Sans Flex','Figtree',system-ui,sans-serif;font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px;box-shadow:0 10px 30px rgba(14,42,71,.3);text-decoration:none}
+.mbar{display:none!important}
+@media (max-width:760px){
+ .wrap{padding-left:18px!important;padding-right:18px!important}
+ .hero-in{padding-top:40px!important;padding-bottom:48px!important}
+ h1{font-size:34px!important;line-height:1.08!important}
+ h2{font-size:26px!important}
+ .navlink{display:none!important}
+ .pad{padding:26px 20px!important}
+ .big{font-size:60px!important}
+ .hide-m{display:none!important}
+ .pill-back{display:none}
+ .grid2{grid-template-columns:minmax(0,1fr)!important}
+ .row-m{flex-wrap:wrap!important}
+ .row-m>*{flex:1 1 240px!important}
+ .schem{display:none!important}
+ .barlbl{font-size:11px!important}
+ .tm{min-width:640px}
+ .ring{display:none!important}
+ .ring-hero{width:180px!important;height:180px!important;border-width:20px!important;right:-90px!important;top:-90px!important;left:auto!important;bottom:auto!important}
+ .aside-m{max-width:none!important}
+ .eq{flex-wrap:nowrap!important;gap:6px!important}
+ .eq>div{flex:1 1 0!important;padding:14px 6px!important}
+ .eq p{font-size:13px!important}
+ .eq svg{width:26px;height:26px}
+ .eq>span{font-size:20px!important}
+ .only-m{display:block!important}
+}
+.only-m{display:none}
+
+body{background:#F4F8FC}
+</style>
+
+</head>
+<body>
+<div class="pad" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 72px; background: #F4F8FC; font-family: 'Google Sans Flex','Figtree',system-ui,sans-serif; color: #0E2A47; display: flex; flex-direction: column; gap: 64px; position: relative; overflow: hidden">
+<div class="ring" aria-hidden="true" style="position: absolute; width: 460px; height: 460px; right: -170px; top: -210px; border: 40px solid #00B0F1; border-radius: 50%"></div>
+
+<div class="row-m" style="position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 40px">
+<div>
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 700; letter-spacing: 0.14em; color: #1F6FBF">BLOG SEKLOU · KIT PARA DISEÑO Y DESARROLLO</p>
+<h1 style="margin: 0; font-size: 56px; line-height: 1.04; letter-spacing: -0.03em; font-weight: 700">Una nota nueva no se diseña.<br>Se completa.</h1>
+</div>
+<p style="margin: 0; max-width: 380px; font-size: 18px; line-height: 1.5; color: #2D3748">Diez bloques que se arman una sola vez en WordPress como bloques reutilizables. Cada nota usa los mismos, en el mismo orden.</p>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.02em; font-weight: 700">Las 10 piezas de cada guía</h2>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500"><span style="background: #0E2A47; color: #FFFFFF; padding: 5px 10px; border-radius: 999px; font-weight: 700">Fijo</span>se carga una vez y aparece solo</span>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500"><span style="background: #D5EEFB; color: #0E2A47; padding: 5px 10px; border-radius: 999px; font-weight: 700">Se escribe</span>cambia en cada nota</span>
+</div>
+<div class="grid2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px">
+
+<div style="display: flex; gap: 22px; background: #FFFFFF; border: 1px solid #DCE7F1; border-radius: 22px; padding: 22px">
+<div class="schem" aria-hidden="true" style="flex: 0 0 150px; height: 104px; background: #E6F2FB; border-radius: 14px; padding: 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 9px"><div style="width: 60%; height: 8px; background: #1F6FBF; border-radius: 4px"></div><div style="height: 7px; background: #9CC3E2; border-radius: 4px"></div><div style="height: 7px; background: #9CC3E2; border-radius: 4px"></div><div style="width: 80%; height: 7px; background: #0E2A47; border-radius: 4px"></div></div>
+<div style="flex: 1 1 auto; min-width: 0"><div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px"><p style="margin: 0; font-size: 20px; font-weight: 700">01 · En 20 segundos</p><span style="background: #D5EEFB; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; height: fit-content">Se escribe</span></div><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2D3748">3 frases de hasta 120 caracteres. La última es la solución. Es lo primero que leen Google y las IA.</p></div>
+</div>
+
+<div style="display: flex; gap: 22px; background: #FFFFFF; border: 1px solid #DCE7F1; border-radius: 22px; padding: 22px">
+<div class="schem" aria-hidden="true" style="flex: 0 0 150px; height: 104px; border: 1px solid #DCE7F1; border-radius: 14px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px"><div style="width: 50%; height: 6px; background: #1F6FBF; border-radius: 3px"></div><div style="height: 6px; background: #DCE7F1; border-radius: 3px"></div><div style="height: 6px; background: #DCE7F1; border-radius: 3px"></div><div style="height: 6px; background: #DCE7F1; border-radius: 3px"></div><div style="height: 6px; background: #DCE7F1; border-radius: 3px"></div></div>
+<div style="flex: 1 1 auto; min-width: 0"><div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px"><p style="margin: 0; font-size: 20px; font-weight: 700">02 · Índice y lectura</p><span style="background: #0E2A47; color: #FFFFFF; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; height: fit-content">Fijo</span></div><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2D3748">Se arma solo con los títulos de la nota. Al lado, la tarjeta de la calculadora. Tiempo de lectura automático.</p></div>
+</div>
+
+<div style="display: flex; gap: 22px; background: #FFFFFF; border: 1px solid #DCE7F1; border-radius: 22px; padding: 22px">
+<div class="schem" aria-hidden="true" style="flex: 0 0 150px; height: 104px; border-radius: 14px; display: flex; align-items: center; gap: 6px"><div style="flex: 1; height: 56px; background: #FFF6DB; border-radius: 10px"></div><div style="flex: 1; height: 56px; background: #E6F2FB; border-radius: 10px"></div><div style="flex: 1; height: 56px; background: #0E2A47; border-radius: 10px"></div></div>
+<div style="flex: 1 1 auto; min-width: 0"><div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px"><p style="margin: 0; font-size: 20px; font-weight: 700">03 · Por qué pasa</p><span style="background: #D5EEFB; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; height: fit-content">Se escribe</span></div><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2D3748">Título en forma de pregunta, un párrafo de hasta 60 palabras y, si suma, la cuenta visual de 3 piezas.</p></div>
+</div>
+
+<div style="display: flex; gap: 22px; background: #FFFFFF; border: 1px solid #DCE7F1; border-radius: 22px; padding: 22px">
+<div class="schem" aria-hidden="true" style="flex: 0 0 150px; height: 104px; background: #0E2A47; border-radius: 14px; padding: 14px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 10px"><span style="color: #FFFFFF; font-size: 28px; font-weight: 700; line-height: 1">30 %</span><div style="display: flex; height: 6px; border-radius: 3px; overflow: hidden"><div style="flex: 3; background: #3B5F82"></div><div style="flex: 2; background: #00B0F1"></div><div style="flex: 1; background: #FFBD00"></div><div style="flex: 4; background: #E2574C"></div></div></div>
+<div style="flex: 1 1 auto; min-width: 0"><div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px"><p style="margin: 0; font-size: 20px; font-weight: 700">04 · El dato</p><span style="background: #D5EEFB; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; height: fit-content">Se escribe</span></div><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2D3748">Una cifra grande, una frase que la explique y la fuente, siempre. Un solo dato por nota.</p></div>
+</div>
+
+<div style="display: flex; gap: 22px; background: #FFFFFF; border: 1px solid #DCE7F1; border-radius: 22px; padding: 22px">
+<div class="schem" aria-hidden="true" style="flex: 0 0 150px; height: 104px; display: flex; flex-direction: column; gap: 6px"><div style="flex: 1; border: 1px solid #DCE7F1; border-radius: 10px; display: flex; align-items: center; padding: 0 8px; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 50%; background: #E6F2FB"></span><span style="flex: 1; height: 6px; background: #DCE7F1; border-radius: 3px"></span></div><div style="flex: 1; border: 1px solid #DCE7F1; border-radius: 10px; display: flex; align-items: center; padding: 0 8px; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 50%; background: #E6F2FB"></span><span style="flex: 1; height: 6px; background: #DCE7F1; border-radius: 3px"></span></div><div style="flex: 1; border: 1px solid #DCE7F1; border-radius: 10px; display: flex; align-items: center; padding: 0 8px; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 50%; background: #E6F2FB"></span><span style="flex: 1; height: 6px; background: #DCE7F1; border-radius: 3px"></span></div></div>
+<div style="flex: 1 1 auto; min-width: 0"><div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px"><p style="margin: 0; font-size: 20px; font-weight: 700">05 · Qué revisar</p><span style="background: #D5EEFB; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; height: fit-content">Se escribe</span></div><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2D3748">3 preguntas para que la persona diagnostique su caso, cada una con su respuesta en una línea.</p></div>
+</div>
+
+<div style="display: flex; gap: 22px; background: #FFFFFF; border: 1px solid #DCE7F1; border-radius: 22px; padding: 22px">
+<div class="schem" aria-hidden="true" style="flex: 0 0 150px; height: 104px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px"><div style="background: #F4F8FC; border-radius: 10px; padding: 8px; color: #0088C2; font-weight: 700; font-size: 14px">01</div><div style="background: #F4F8FC; border-radius: 10px; padding: 8px; color: #0088C2; font-weight: 700; font-size: 14px">02</div><div style="background: #F4F8FC; border-radius: 10px; padding: 8px; color: #0088C2; font-weight: 700; font-size: 14px">03</div><div style="background: #0E2A47; border-radius: 10px; padding: 8px; color: #00B0F1; font-weight: 700; font-size: 14px">04</div></div>
+<div style="flex: 1 1 auto; min-width: 0"><div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px"><p style="margin: 0; font-size: 20px; font-weight: 700">06 · Qué hacer hoy</p><span style="background: #D5EEFB; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; height: fit-content">Se escribe</span></div><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2D3748">3 o 4 pasos numerados, título corto y una línea. El último lleva a la calculadora.</p></div>
+</div>
+
+<div style="display: flex; gap: 22px; background: #FFFFFF; border: 1px solid #DCE7F1; border-radius: 22px; padding: 22px">
+<div class="schem" aria-hidden="true" style="flex: 0 0 150px; height: 104px; border-radius: 14px; overflow: hidden; position: relative"><img src="img/bienestar.webp" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block"><span style="position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: #FFFFFF"></span></div>
+<div style="flex: 1 1 auto; min-width: 0"><div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px"><p style="margin: 0; font-size: 20px; font-weight: 700">07 · Video</p><span style="background: #D5EEFB; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; height: fit-content">Se elige</span></div><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2D3748">Un video de la campaña que ya existe, de 15 a 45 segundos, con una línea de contexto debajo.</p></div>
+</div>
+
+<div style="display: flex; gap: 22px; background: #FFFFFF; border: 1px solid #DCE7F1; border-radius: 22px; padding: 22px">
+<div class="schem" aria-hidden="true" style="flex: 0 0 150px; height: 104px; border: 1px solid #DCE7F1; border-radius: 14px; display: flex; align-items: flex-end; justify-content: space-around; padding: 10px 8px; box-sizing: border-box"><img src="img/ol08.webp" alt="" style="height: 46px"><img src="img/ol12.webp" alt="" style="height: 56px"><img src="img/ol20.webp" alt="" style="height: 66px"><img src="img/ol40.webp" alt="" style="height: 72px"></div>
+<div style="flex: 1 1 auto; min-width: 0"><div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px"><p style="margin: 0; font-size: 20px; font-weight: 700">08 · Tabla de modelos</p><span style="background: #0E2A47; color: #FFFFFF; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; height: fit-content">Fijo</span></div><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2D3748">Los 4 modelos con litros por día, metros y links. Se edita en un solo lugar y cambia en todas las notas.</p></div>
+</div>
+
+<div style="display: flex; gap: 22px; background: #FFFFFF; border: 1px solid #DCE7F1; border-radius: 22px; padding: 22px">
+<div class="schem" aria-hidden="true" style="flex: 0 0 150px; height: 104px; border-radius: 14px; overflow: hidden; display: flex"><div style="flex: 1; background: #FFFFFF; border: 1px solid #DCE7F1; border-right: 0; border-radius: 14px 0 0 14px; padding: 12px 8px; display: flex; flex-direction: column; gap: 7px"><span style="height: 6px; background: #1F6FBF; border-radius: 3px"></span><span style="height: 12px; width: 70%; background: #0E2A47; border-radius: 999px"></span><span style="height: 12px; width: 85%; background: #DCE7F1; border-radius: 999px"></span></div><div style="flex: 1; background: #0E2A47; display: flex; align-items: center; justify-content: center"><span style="width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF"></span></div></div>
+<div style="flex: 1 1 auto; min-width: 0"><div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px"><p style="margin: 0; font-size: 20px; font-weight: 700">09 · Calculadora</p><span style="background: #0E2A47; color: #FFFFFF; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; height: fit-content">Fijo</span></div><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2D3748">Metros, ambiente y nivel de humedad dan el modelo. Va en la portada y en todas las notas, siempre igual.</p></div>
+</div>
+
+<div style="display: flex; gap: 22px; background: #FFFFFF; border: 1px solid #DCE7F1; border-radius: 22px; padding: 22px">
+<div class="schem" aria-hidden="true" style="flex: 0 0 150px; height: 104px; display: flex; flex-direction: column; gap: 6px"><div style="flex: 1.6; border: 1px solid #DCE7F1; border-radius: 10px; padding: 8px; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px"><span style="height: 7px; width: 80%; background: #0E2A47; border-radius: 3px"></span><span style="height: 6px; background: #DCE7F1; border-radius: 3px"></span></div><div style="flex: 1; border: 1px solid #DCE7F1; border-radius: 10px; padding: 8px; box-sizing: border-box"><span style="display: block; height: 7px; width: 70%; background: #0E2A47; border-radius: 3px"></span></div><div style="flex: 1; border: 1px solid #DCE7F1; border-radius: 10px; padding: 8px; box-sizing: border-box"><span style="display: block; height: 7px; width: 60%; background: #0E2A47; border-radius: 3px"></span></div></div>
+<div style="flex: 1 1 auto; min-width: 0"><div style="display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px"><p style="margin: 0; font-size: 20px; font-weight: 700">10 · Preguntas frecuentes</p><span style="background: #D5EEFB; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; height: fit-content">Se escribe</span></div><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2D3748">3 a 5 preguntas reales de comentarios, WhatsApp o Mercado Libre. Llevan el marcado de preguntas frecuentes para Google.</p></div>
+</div>
+
+</div>
+<p style="margin: 0; font-size: 15px; color: #2D3748">Cierre de todas las notas, fijo: <strong>Seguí leyendo</strong> (se arma solo por categoría), <strong>banda de WhatsApp</strong> y <strong>fuentes</strong>.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 22px">
+<h2 style="margin: 0; font-size: 32px; letter-spacing: -0.02em; font-weight: 700">Cómo se carga una nota nueva</h2>
+<div class="row-m" style="display: flex; gap: 14px">
+<div style="flex: 1 1 0; background: #FFFFFF; border: 1px solid #DCE7F1; border-radius: 22px; padding: 24px"><p style="margin: 0 0 12px; font-size: 40px; line-height: 1; font-weight: 700; color: #0088C2">1</p><p style="margin: 0 0 6px; font-size: 18px; font-weight: 700">Duplicar la plantilla</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2D3748">En WordPress, «Guía Seklou» o «Informe semanal».</p></div>
+<div style="flex: 1 1 0; background: #FFFFFF; border: 1px solid #DCE7F1; border-radius: 22px; padding: 24px"><p style="margin: 0 0 12px; font-size: 40px; line-height: 1; font-weight: 700; color: #0088C2">2</p><p style="margin: 0 0 6px; font-size: 18px; font-weight: 700">Completar la ficha</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2D3748">Título, categoría, síntoma, foto 16:9 y extracto de una línea.</p></div>
+<div style="flex: 1 1 0; background: #FFFFFF; border: 1px solid #DCE7F1; border-radius: 22px; padding: 24px"><p style="margin: 0 0 12px; font-size: 40px; line-height: 1; font-weight: 700; color: #0088C2">3</p><p style="margin: 0 0 6px; font-size: 18px; font-weight: 700">Escribir los bloques</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2D3748">Solo los que dicen «Se escribe», respetando los límites.</p></div>
+<div style="flex: 1 1 0; background: #FFFFFF; border: 1px solid #DCE7F1; border-radius: 22px; padding: 24px"><p style="margin: 0 0 12px; font-size: 40px; line-height: 1; font-weight: 700; color: #0088C2">4</p><p style="margin: 0 0 6px; font-size: 18px; font-weight: 700">Los fijos aparecen solos</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2D3748">Índice, tabla, calculadora, relacionadas y WhatsApp.</p></div>
+<div style="flex: 1 1 0; background: #0E2A47; color: #FFFFFF; border-radius: 22px; padding: 24px"><p style="margin: 0 0 12px; font-size: 40px; line-height: 1; font-weight: 700; color: #00B0F1">5</p><p style="margin: 0 0 6px; font-size: 18px; font-weight: 700">Revisar en el celular</p><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #D5E5F2">Y publicar. La portada la toma sola.</p></div>
+</div>
+</section>
+
+<section class="row-m" style="display: flex; gap: 22px">
+<div class="pad" style="flex: 3 1 0; background: #FFFFFF; border: 1px solid #DCE7F1; border-radius: 28px; padding: 32px 36px">
+<h2 style="margin: 0 0 20px; font-size: 28px; letter-spacing: -0.02em; font-weight: 700">Reglas de cada nota</h2>
+<div class="grid2" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 32px; font-size: 16px; line-height: 1.5; color: #2D3748">
+<p style="margin: 0"><strong style="color: #0E2A47">500 a 700 palabras.</strong> Si hace falta más, son dos notas.</p>
+<p style="margin: 0"><strong style="color: #0E2A47">Títulos como preguntas reales.</strong> Así las encuentran Google y las IA.</p>
+<p style="margin: 0"><strong style="color: #0E2A47">Firma: Equipo Seklou,</strong> también en los datos internos de la nota.</p>
+<p style="margin: 0"><strong style="color: #0E2A47">Fotos reales</strong> de la campaña o del producto en casa. Nada genérico.</p>
+<p style="margin: 0"><strong style="color: #0E2A47">Sin precios.</strong> Cambian y la nota queda vieja.</p>
+<p style="margin: 0"><strong style="color: #0E2A47">Todo dato con fuente.</strong> Sin fuente, no va.</p>
+<p style="margin: 0"><strong style="color: #0E2A47">Voseo y frases cortas.</strong> Como habla Seklou en la landing.</p>
+<p style="margin: 0"><strong style="color: #0E2A47">Una acción por bloque.</strong> Nunca dos botones compitiendo.</p>
+</div>
+</div>
+<div class="pad" style="flex: 2 1 0; background: #FFFFFF; border: 1px solid #DCE7F1; border-radius: 28px; padding: 32px 36px">
+<h2 style="margin: 0 0 20px; font-size: 28px; letter-spacing: -0.02em; font-weight: 700">Base visual</h2>
+<p style="margin: 0 0 14px; font-size: 15px; color: #2D3748">Tomada de info.seklou.com, para que el blog se vea parte del sitio.</p>
+<div style="display: flex; gap: 10px; margin-bottom: 18px">
+<div style="flex: 1"><div style="height: 56px; background: #0E2A47; border-radius: 12px"></div><p style="margin: 6px 0 0; font-size: 12px; color: #4A5568">#0E2A47</p></div>
+<div style="flex: 1"><div style="height: 56px; background: #1F6FBF; border-radius: 12px"></div><p style="margin: 6px 0 0; font-size: 12px; color: #4A5568">#1F6FBF</p></div>
+<div style="flex: 1"><div style="height: 56px; background: #00B0F1; border-radius: 12px"></div><p style="margin: 6px 0 0; font-size: 12px; color: #4A5568">#00B0F1</p></div>
+<div style="flex: 1"><div style="height: 56px; background: #E6F2FB; border-radius: 12px"></div><p style="margin: 6px 0 0; font-size: 12px; color: #4A5568">#E6F2FB</p></div>
+<div style="flex: 1"><div style="height: 56px; background: #FFBD00; border-radius: 12px"></div><p style="margin: 6px 0 0; font-size: 12px; color: #4A5568">#FFBD00</p></div>
+</div>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #2D3748"><strong style="color: #0E2A47">Tipografía:</strong> la misma Google Sans del sitio. <strong style="color: #0E2A47">Recurso:</strong> los arcos del círculo del logo, como en la landing.</p>
+</div>
+</section>
+
+</div>
+<a class="pill-back" href="index.html">← Ver la propuesta completa</a>
+</body>
+</html>

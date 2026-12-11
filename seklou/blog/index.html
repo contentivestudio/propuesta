@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Blog Seklou · Propuesta de Contentive Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F8FC;font-family:'Google Sans Flex','Figtree',system-ui,sans-serif;color:#0E2A47}
+a{color:#1F6FBF;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.k{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.12em;color:#1F6FBF}
+h1{margin:0 0 20px;font-size:60px;line-height:1.03;letter-spacing:-.035em;font-weight:700}
+h2{margin:0 0 10px;font-size:40px;line-height:1.1;letter-spacing:-.025em;font-weight:700}
+h3{margin:0 0 8px;font-size:21px;line-height:1.25;letter-spacing:-.01em}
+p{line-height:1.6}
+.lead{font-size:20px;color:#2D3748;max-width:640px;margin:0 0 30px}
+.sub{font-size:18px;color:#2D3748;max-width:720px;margin:0 0 32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 24px;border-radius:999px;font-weight:700;font-size:16px}
+.btn-d{background:#0E2A47;color:#FFFFFF}
+.btn-l{background:#FFFFFF;color:#0E2A47;border:1px solid #C9DDEE}
+section.s{padding:88px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:#FFFFFF;border:1px solid #DCE7F1;border-radius:24px;padding:26px 28px}
+.card p{margin:0;font-size:16px;color:#2D3748}
+.num{display:inline-flex;width:40px;height:40px;border-radius:50%;background:#E6F2FB;color:#1F6FBF;font-weight:700;align-items:center;justify-content:center;margin-bottom:14px}
+.view{display:block;background:#FFFFFF;border:1px solid #DCE7F1;border-radius:24px;overflow:hidden;color:#0E2A47;transition:transform .2s,box-shadow .2s}
+.view:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(14,42,71,.12)}
+.view .th{aspect-ratio:16/10;background:#E6F2FB;overflow:hidden}
+.view .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.view .tx{padding:20px 22px 24px}
+.view .tx p{margin:0;font-size:15px;color:#2D3748}
+.view .go{display:inline-block;margin-top:12px;font-weight:700;color:#1F6FBF;font-size:15px}
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:start}
+.why .intro{position:sticky;top:32px}
+.list{display:flex;flex-direction:column;gap:12px}
+.item{display:grid;grid-template-columns:52px minmax(0,1fr);gap:18px;background:#FFFFFF;border:1px solid #DCE7F1;border-radius:20px;padding:20px 22px}
+.item .n{width:44px;height:44px;border-radius:50%;background:#0E2A47;color:#FFFFFF;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px}
+.item .n.f{background:#00B0F1;color:#0E2A47}
+.item h3{margin:2px 0 6px;font-size:19px}
+.item p{margin:0;font-size:16px;color:#2D3748}
+.item p b{color:#0E2A47}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:#2D3748;margin:0 0 20px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block}
+.dark{position:relative;overflow:hidden;background:#0E2A47;color:#FFFFFF;border-radius:32px;padding:56px}
+.dark .k{color:#7FD3F7}
+.dark p{color:#D5E5F2}
+.ring{position:absolute;border-radius:50%;border-style:solid;border-color:#00B0F1;pointer-events:none}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.step{background:#163A5E;border-radius:20px;padding:22px}
+.step b{display:block;font-size:34px;color:#00B0F1;line-height:1;margin-bottom:12px}
+.step h3{color:#FFFFFF;font-size:18px}
+.step p{margin:0;font-size:15px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 36px;font-size:16px;color:#2D3748}
+.rules p{margin:0}
+.rules b{color:#0E2A47}
+.check{display:flex;flex-direction:column;gap:12px}
+.check div{display:flex;gap:14px;align-items:flex-start;background:#FFFFFF;border:1px solid #DCE7F1;border-radius:18px;padding:18px 20px;font-size:16px;color:#2D3748;line-height:1.5}
+.check svg{flex:0 0 22px;margin-top:2px}
+footer{margin-top:96px;background:#FFFFFF;border-top:1px solid #DCE7F1}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding-top:28px;padding-bottom:28px;font-size:14px;color:#4A5568}
+@media (max-width:900px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .why{grid-template-columns:minmax(0,1fr);gap:24px}
+ .why .intro{position:static}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+ .wrap{padding:0 18px}
+ h1{font-size:38px}
+ h2{font-size:30px}
+ .lead{font-size:18px}
+ section.s{padding-top:64px}
+ .dark{padding:30px 22px;border-radius:24px}
+ .steps{grid-template-columns:minmax(0,1fr)}
+ .rules{grid-template-columns:minmax(0,1fr)}
+ .item{grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px}
+ .ring{display:none}
+ .ring.h{display:block;width:180px!important;height:180px!important;border-width:20px!important;right:-90px!important;top:-90px!important}
+}
+</style>
+</head>
+<body>
+
+<header style="position:relative;overflow:hidden;background:#E6F2FB">
+<div class="ring h" aria-hidden="true" style="width:560px;height:560px;right:-200px;top:-260px;border-width:46px"></div>
+<div class="ring" aria-hidden="true" style="width:280px;height:280px;left:-150px;bottom:-170px;border-width:30px;border-color:#1F6FBF"></div>
+<div class="wrap" style="position:relative;padding-top:36px;padding-bottom:88px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:64px">
+<img src="img/logo.png" alt="Seklou Technology" style="height:44px;width:auto">
+<span style="font-size:14px;font-weight:700;color:#0E2A47;background:#FFFFFF;padding:8px 14px;border-radius:999px">Propuesta de Contentive Studio · Diciembre 2026</span>
+</div>
+<p class="k">PROPUESTA · BLOG SEKLOU</p>
+<h1>Un blog que se lee, ayuda a elegir y se publica sin diseñar cada nota.</h1>
+<p class="lead">Transformamos el blog en una guía visual con estructura fija. Aquí tienen el boceto completo y el porqué de cada decisión.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<a class="btn btn-d" href="portada.html">Ver la portada</a>
+<a class="btn btn-l" href="nota.html">Ver una nota modelo</a>
+</div>
+</div>
+</header>
+
+<main>
+
+<section class="s">
+<div class="wrap">
+<p class="k">PUNTO DE PARTIDA</p>
+<h2>Lo que vemos hoy en el blog</h2>
+<p class="sub">El contenido es bueno y está bien investigado. El problema es cómo llega a la persona.</p>
+<div class="grid">
+<div class="card"><span class="num">1</span><h3>Mucho texto, poca guía</h3><p>Las notas llegan como bloques largos de texto, con dos imágenes. En el celular, que es donde llega la gente desde redes, se hacen difíciles de recorrer.</p></div>
+<div class="card"><span class="num">2</span><h3>Desconectado del sitio</h3><p>No comparte el lenguaje de la landing: los azules, los arcos del logo, los ambientes reales. Al entrar se siente como otro sitio.</p></div>
+<div class="card"><span class="num">3</span><h3>No lleva a elegir</h3><p>Después de leer no hay un camino claro hacia el modelo correcto ni hacia una consulta. La nota informa, pero no ayuda a decidir.</p></div>
+</div>
+</div>
+</section>
+
+<section class="s">
+<div class="wrap">
+<p class="k">EL BOCETO</p>
+<h2>Seis vistas para recorrer</h2>
+<p class="sub">Son páginas navegables. La calculadora funciona de verdad: prueben cambiar los metros, el ambiente y el nivel de humedad.</p>
+<div class="grid">
+<a class="view" href="portada.html"><div class="th"><img src="img/thumb-portada.jpg" alt="Vista de la portada del blog"></div><div class="tx"><h3>01 · Portada del blog</h3><p>Se entra por el problema, no por el producto.</p><span class="go">Abrir →</span></div></a>
+<a class="view" href="nota.html"><div class="th"><img src="img/thumb-nota.jpg" alt="Vista de la nota modelo"></div><div class="tx"><h3>02 · Nota modelo</h3><p>"Ventanas empañadas" armada con los 10 bloques fijos.</p><span class="go">Abrir →</span></div></a>
+<a class="view" href="nota-celular.html"><div class="th"><img src="img/thumb-celular.jpg" alt="Vista de la nota en el celular"></div><div class="tx"><h3>03 · La nota en el celular</h3><p>Pensada primero para el teléfono, con la calculadora siempre a mano.</p><span class="go">Abrir →</span></div></a>
+<a class="view" href="portada.html#calculadora"><div class="th"><img src="img/thumb-calculadora.jpg" alt="Vista de la calculadora"></div><div class="tx"><h3>04 · Calculadora</h3><p>"¿Qué Seklou necesito?" en tres preguntas.</p><span class="go">Probarla →</span></div></a>
+<a class="view" href="informe.html"><div class="th"><img src="img/thumb-informe.jpg" alt="Vista de la plantilla del informe semanal"></div><div class="tx"><h3>05 · Informe semanal</h3><p>Una plantilla para publicar cada lunes en minutos.</p><span class="go">Abrir →</span></div></a>
+<a class="view" href="kit.html"><div class="th"><img src="img/thumb-kit.jpg" alt="Vista del kit de bloques"></div><div class="tx"><h3>06 · Kit de bloques</h3><p>Las reglas para cargar cada nota nueva sin diseñarla.</p><span class="go">Abrir →</span></div></a>
+</div>
+</div>
+</section>
+
+<section class="s">
+<div class="wrap why">
+<div class="intro">
+<p class="k">PORTADA</p>
+<h2>Por qué la portada es así</h2>
+<p class="sub" style="margin-bottom:0">La portada deja de ser una lista de artículos y pasa a ser una puerta de entrada por problema, por ambiente y por modelo.</p>
+</div>
+<div class="list">
+<div class="item"><span class="n">1</span><div><h3>Buscador y "entrá por lo que te pasa"</h3><p>La gente no busca "deshumidificador": busca su problema, como las ventanas empañadas o el olor a humedad. <b>Entrar por el síntoma</b> acorta el camino hasta la nota que necesita.</p></div></div>
+<div class="item"><span class="n">2</span><div><h3>Nota destacada con resumen</h3><p>Muestra la respuesta antes del clic. <b>La persona ve el valor de la nota</b> y decide entrar con una expectativa clara.</p></div></div>
+<div class="item"><span class="n">3</span><div><h3>Banda del informe semanal</h3><p>Da <b>un motivo para volver cada semana</b> y mantiene el blog actualizado, algo que tanto los buscadores como los asistentes de IA tienen en cuenta.</p></div></div>
+<div class="item"><span class="n">4</span><div><h3>Filtros por categoría</h3><p>Humedad en casa, Cómo elegir, Uso y cuidado e Informe semanal. <b>El blog se mantiene ordenado</b> a medida que crece.</p></div></div>
+<div class="item"><span class="n">5</span><div><h3>Calculadora en la portada</h3><p>Convierte la lectura en decisión: <b>en tres preguntas sugiere el modelo</b> y abre WhatsApp con el mensaje ya escrito.</p></div></div>
+<div class="item"><span class="n">6</span><div><h3>Guías por ambiente</h3><p>Es la otra forma en que piensa la gente: "mi baño", "mi dormitorio". <b>Cada ambiente tiene su puerta de entrada</b>, con fotos reales.</p></div></div>
+<div class="item"><span class="n">7</span><div><h3>Cierre con WhatsApp</h3><p>Termina donde Seklou ya atiende y vende: <b>una conversación con una persona del equipo.</b></p></div></div>
+</div>
+</div>
+</section>
+
+<section class="s">
+<div class="wrap why">
+<div class="intro">
+<p class="k">NOTA</p>
+<h2>Los 10 bloques de cada nota, y por qué</h2>
+<p class="sub">Cada nota usa los mismos bloques, en el mismo orden. Unos se escriben en cada nota y otros son fijos: se cargan una vez y aparecen solos.</p>
+<div class="legend"><span><i class="dot" style="background:#0E2A47"></i>Se escribe en cada nota</span><span><i class="dot" style="background:#00B0F1"></i>Fijo, aparece solo</span></div>
+</div>
+<div class="list">
+<div class="item"><span class="n">01</span><div><h3>En 20 segundos</h3><p>Tres frases arriba de todo, con la solución al final. <b>La mayoría lee en diagonal</b>, y además es el tipo de respuesta breve y directa que suelen tomar los buscadores y las IA.</p></div></div>
+<div class="item"><span class="n f">02</span><div><h3>Índice y tiempo de lectura</h3><p>Saber cuánto lleva y poder saltar a lo que importa <b>reduce el abandono</b>. Se arma solo con los títulos de la nota.</p></div></div>
+<div class="item"><span class="n">03</span><div><h3>Por qué pasa, con una cuenta visual</h3><p>"Aire con vapor + vidrio frío = gotas". <b>Una imagen simple se entiende más rápido</b> que un párrafo técnico.</p></div></div>
+<div class="item"><span class="n">04</span><div><h3>El dato, siempre con fuente</h3><p>Una cifra grande se recuerda y se comparte. <b>La fuente le da credibilidad</b> a Seklou como referente, como el rango de 30 a 50 % que recomienda la EPA.</p></div></div>
+<div class="item"><span class="n">05</span><div><h3>Qué revisar</h3><p>Tres preguntas para que la persona <b>diagnostique su propio caso</b>. Es contenido que ayuda a decidir, no consejos básicos.</p></div></div>
+<div class="item"><span class="n">06</span><div><h3>Qué hacer hoy</h3><p>Pasos concretos que funcionan aunque no compre nada, <b>lo que genera confianza</b>. El último paso conecta con la calculadora.</p></div></div>
+<div class="item"><span class="n">07</span><div><h3>Video</h3><p>Reutiliza <b>los videos de la campaña que ya existen</b>: muestran el equipo funcionando en una casa real, sin producir nada nuevo.</p></div></div>
+<div class="item"><span class="n f">08</span><div><h3>Tabla de modelos</h3><p>Compara los cuatro modelos por litros y metros, <b>sin hablar de precio</b>, que cambia y deja la nota desactualizada. Se edita en un solo lugar y cambia en todas las notas.</p></div></div>
+<div class="item"><span class="n f">09</span><div><h3>Calculadora</h3><p>Responde la pregunta de fondo, <b>"¿cuál compro?"</b>, en diez segundos, y deriva a WhatsApp con el modelo y los metros ya escritos.</p></div></div>
+<div class="item"><span class="n">10</span><div><h3>Preguntas frecuentes</h3><p>Dudas reales de comentarios, WhatsApp y Mercado Libre. Con el marcado correcto, <b>Google puede mostrarlas en sus resultados</b> y las IA las usan como referencia.</p></div></div>
+<div class="item"><span class="n f">+</span><div><h3>Cierre fijo</h3><p>Notas relacionadas, banda de WhatsApp y fuentes. <b>Nadie termina una nota sin un próximo paso.</b></p></div></div>
+</div>
+</div>
+</section>
+
+<section class="s">
+<div class="wrap why">
+<div class="intro">
+<p class="k">CELULAR E INFORME</p>
+<h2>Pensado para cómo llega la gente</h2>
+</div>
+<div class="list">
+<div class="item"><span class="n">A</span><div><h3>Celular primero</h3><p>Buena parte del público llega desde las redes, en el teléfono. La nota se ordena en una columna, la tabla se desliza y <b>la barra "¿Qué Seklou necesito?" queda siempre a mano.</b></p></div></div>
+<div class="item"><span class="n">B</span><div><h3>Informe semanal</h3><p>Cómo viene la humedad en el AMBA, qué significa para la casa, el ambiente de la semana y una pregunta real de la comunidad. <b>Es contenido nuevo cada lunes</b>, la base para posicionar a Seklou en buscadores y en las respuestas de las IA.</p></div></div>
+<div class="item"><span class="n">C</span><div><h3>Mismo lenguaje que la landing</h3><p>Los azules, la tipografía y los arcos del círculo del logo de info.seklou.com. <b>El blog se siente parte de la marca</b>, no un agregado.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="s">
+<div class="wrap">
+<div class="dark">
+<div class="ring" aria-hidden="true" style="width:340px;height:340px;right:-120px;top:-170px;border-width:34px"></div>
+<p class="k" style="position:relative">CÓMO SE IMPLEMENTA</p>
+<h2 style="position:relative;max-width:760px">Una nota nueva no se diseña: se completa</h2>
+<p style="position:relative;font-size:18px;max-width:720px;margin:0 0 32px">El equipo de Contentive diseña las plantillas y los bloques una sola vez. El equipo de Seklou los carga en WordPress como bloques reutilizables, sin cambiar la funcionalidad del sitio.</p>
+<div class="steps" style="position:relative">
+<div class="step"><b>1</b><h3>Duplicar la plantilla</h3><p>"Guía Seklou" o "Informe semanal".</p></div>
+<div class="step"><b>2</b><h3>Completar la ficha</h3><p>Título, categoría, síntoma, foto y resumen.</p></div>
+<div class="step"><b>3</b><h3>Escribir los bloques</h3><p>Solo los que cambian, respetando los límites.</p></div>
+<div class="step"><b>4</b><h3>Revisar y publicar</h3><p>Los bloques fijos y la portada se actualizan solos.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="s">
+<div class="wrap why">
+<div class="intro">
+<p class="k">REGLAS</p>
+<h2>Lo que cumple cada nota</h2>
+<p class="sub" style="margin-bottom:0">Para que todas se vean y se lean igual de bien, la escriba quien la escriba.</p>
+</div>
+<div class="card rules">
+<p><b>De 500 a 700 palabras.</b> Si hace falta más, son dos notas.</p>
+<p><b>Títulos como preguntas reales.</b> Así se encuentran en Google y en las IA.</p>
+<p><b>Firma "Equipo Seklou",</b> también en los datos internos de la nota.</p>
+<p><b>Fotos reales</b> de la campaña o del producto en casa. Nada genérico.</p>
+<p><b>Sin precios.</b> Cambian y la nota queda desactualizada.</p>
+<p><b>Todo dato con fuente.</b> Sin fuente, no se publica.</p>
+<p><b>El mismo tono de la landing:</b> cercano, en frases cortas.</p>
+<p><b>Una sola acción por bloque.</b> Nunca dos botones compitiendo.</p>
+</div>
+</div>
+</section>
+
+<section class="s">
+<div class="wrap why">
+<div class="intro">
+<p class="k">PARA DEFINIR JUNTOS</p>
+<h2>Lo que necesitamos validar con ustedes</h2>
+</div>
+<div class="check">
+<div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F6FBF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b style="color:#0E2A47">Criterio de la calculadora.</b> Proponemos que el baño sume 20 %, el lavadero y el sótano 30 %, y que la humedad media o alta sume 20 % o 40 %. Lo ajustamos con la experiencia de ustedes.</span></div>
+<div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F6FBF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b style="color:#0E2A47">Metros del OL08.</b> Tomamos 20 m², a partir de sus 60 m³ con techo de 3 m, la misma relación que tienen los otros modelos.</span></div>
+<div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F6FBF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b style="color:#0E2A47">Informe semanal.</b> De dónde salen los datos (por ejemplo, el Servicio Meteorológico Nacional), quién lo redacta y si se envía por WhatsApp o por mail.</span></div>
+<div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F6FBF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b style="color:#0E2A47">Fotos.</b> El boceto usa las imágenes que ya están en el sitio. En la versión final van fotos reales de la campaña.</span></div>
+</div>
+</div>
+</section>
+
+<section class="s">
+<div class="wrap" style="text-align:center">
+<h2>Recorran el boceto y nos cuentan</h2>
+<p class="sub" style="margin:0 auto 28px">Con sus comentarios cerramos el diseño final de las plantillas.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
+<a class="btn btn-d" href="portada.html">Ver la portada</a>
+<a class="btn btn-l" href="nota.html">Ver una nota modelo</a>
+<a class="btn btn-l" href="nota-celular.html">Ver en el celular</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+<span>Propuesta del equipo de Contentive Studio para Seklou · Diciembre 2026</span>
+<span>Boceto de trabajo: no es el sitio publicado</span>
+</div>
+</footer>
+
+</body>
+</html>

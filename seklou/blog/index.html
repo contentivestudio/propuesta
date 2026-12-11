@@ -63,7 +63,7 @@ section.s{padding:88px 0 0}
 .fcard p{margin:0;font-size:16px;color:#2D3748}
 .fcard p b{color:#0E2A47}
 .fcard .go{margin-top:auto;padding-top:6px;font-weight:700;font-size:15px}
-.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .opt{background:#FFFFFF;border:1px solid #DCE7F1;border-radius:24px;padding:26px 26px 24px;display:flex;flex-direction:column}
 .opt-h{display:flex;align-items:center;gap:14px;margin-bottom:14px}
 .opt-h h3{margin:0;font-size:21px}
@@ -156,12 +156,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <section class="s">
 <div class="wrap">
 <p class="k">PUNTO DE PARTIDA</p>
-<h2>Lo que vemos hoy en el blog</h2>
-<p class="sub">El contenido es bueno y está bien investigado. El problema es cómo llega a la persona.</p>
+<h2>Qué podemos mejorar</h2>
+<p class="sub">El contenido del blog es bueno y está bien investigado. Con algunos cambios de formato puede llegar mucho más lejos.</p>
 <div class="grid">
-<div class="card"><span class="num">1</span><h3>Mucho texto, poca guía</h3><p>Las notas llegan como bloques largos de texto, con dos imágenes. En el celular, que es por donde llega la gente desde las redes, se hacen difíciles de recorrer.</p></div>
-<div class="card"><span class="num">2</span><h3>Desconectado del sitio</h3><p>No comparte el lenguaje de la landing: los azules, los arcos del logo, los ambientes reales. Al entrar se siente como otro sitio.</p></div>
-<div class="card"><span class="num">3</span><h3>No lleva a elegir</h3><p>Después de leer no hay un camino claro hacia el modelo correcto ni hacia una consulta. La nota informa, pero no ayuda a decidir.</p></div>
+<div class="card"><span class="num">1</span><h3>Más fácil de leer</h3><p>Hoy las notas llegan como textos largos. Con bloques visuales y una respuesta rápida arriba, se leen en pocos minutos, también desde el celular.</p></div>
+<div class="card"><span class="num">2</span><h3>Más cerca de la marca</h3><p>Sumar los azules, los arcos del logo y el estilo de la landing hace que el blog se sienta parte de Seklou desde el primer vistazo.</p></div>
+<div class="card"><span class="num">3</span><h3>Un camino hacia la consulta</h3><p>Después de leer, la persona puede pasar directo al modelo que le conviene y a una consulta por WhatsApp.</p></div>
 </div>
 </div>
 </section>
@@ -171,13 +171,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <span class="stage-tag t1">ETAPA 1 · ESTA ENTREGA</span>
 <h2>Lo que hacemos ahora</h2>
 <p class="sub">Todo lo que pidieron está en esta etapa: el blog con estructura fija, la explicación de la humedad, cómo elegir el equipo según el ambiente y la calculadora. El blog queda completo y funcionando, y cada nota nueva se publica sin diseñarla de cero.</p>
-<div class="facts"><span><b>3</b> pantallas: portada, nota y nota en el celular</span><span><b>19</b> bloques de diseño</span><span>Calculadora <b>incluida</b></span></div>
+<div class="facts"><span><b>4</b> pantallas: portada y nota, en escritorio y celular</span><span><b>19</b> bloques de diseño</span><span>Calculadora <b>incluida</b></span></div>
 <div class="grid4">
 <a class="view" href="portada.html"><div class="th"><img src="img/thumb-portada.jpg" alt="Portada del blog, etapa 1"></div><div class="tx"><h3>Portada</h3><p>Se entra por el problema, por el ambiente o por el modelo.</p><span class="go">Abrir →</span></div></a>
 <a class="view" href="nota.html"><div class="th"><img src="img/thumb-nota.jpg" alt="Nota modelo, etapa 1"></div><div class="tx"><h3>Nota modelo</h3><p>"Ventanas empañadas" armada con la plantilla fija.</p><span class="go">Abrir →</span></div></a>
-<a class="view" href="nota-celular.html"><div class="th"><img src="img/thumb-celular.jpg" alt="Nota en el celular"></div><div class="tx"><h3>En el celular</h3><p>La misma nota, con la calculadora a mano.</p><span class="go">Abrir →</span></div></a>
+<a class="view" href="celular.html"><div class="th"><img src="img/thumb-celular.jpg" alt="Portada y nota en el celular"></div><div class="tx"><h3>En el celular</h3><p>Portada y nota, funcionando en el teléfono.</p><span class="go">Abrir →</span></div></a>
 <a class="view" href="portada.html#calculadora"><div class="th"><img src="img/thumb-calculadora.jpg" alt="Calculadora"></div><div class="tx"><h3>Calculadora</h3><p>"¿Qué Seklou necesito?" en tres preguntas.</p><span class="go">Probarla →</span></div></a>
 </div>
+<p class="note" style="margin:18px 0 0">Este boceto muestra la estructura y el funcionamiento del blog. <b>El diseño final se hace con el nuevo universo de marca de Seklou</b>, para que todo hable el mismo idioma.</p>
 </div>
 </section>
 
@@ -193,9 +194,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <p class="group">PORTADA</p>
 <div class="item"><span class="n">1</span><div><h3>Buscador y "entrá por lo que te pasa"</h3><p>La gente no busca "deshumidificador": busca su problema, como las ventanas empañadas o el olor a humedad. <b>Entrar por el síntoma</b> acorta el camino hasta la nota que necesita.</p></div></div>
 <div class="item"><span class="n">2</span><div><h3>Nota destacada con resumen</h3><p>Muestra la respuesta antes del clic: <b>la persona ve el valor de la nota</b> y entra con una expectativa clara.</p></div></div>
-<div class="item"><span class="n">3</span><div><h3>Banda del informe semanal</h3><p>Da <b>un motivo para volver cada semana</b> y mantiene el blog actualizado, algo que buscadores y asistentes de IA tienen en cuenta.</p></div></div>
+<div class="item"><span class="n">3</span><div><h3>Banda del informe semanal</h3><p>Muestra el último informe y da <b>un motivo para volver cada semana</b>. Además, mantiene el blog actualizado, algo que buscadores y asistentes de IA tienen en cuenta.</p></div></div>
 <div class="item"><span class="n">4</span><div><h3>Tarjetas de nota y categorías</h3><p>Humedad en casa, Cómo elegir, Uso y cuidado e Informe semanal. <b>El blog se mantiene ordenado</b> a medida que crece.</p></div></div>
-<div class="item"><span class="n">5</span><div><h3>Guías por ambiente</h3><p>Es la otra forma en que piensa la gente: "mi baño", "mi dormitorio". <b>Cada ambiente tiene su puerta de entrada</b>, con fotos reales.</p></div></div>
+<div class="item"><span class="n">5</span><div><h3>Guías por ambiente</h3><p>Es la otra forma en que piensa la gente: "mi baño", "mi dormitorio". <b>Cada ambiente tiene su puerta de entrada</b>, que lleva a las notas de ese ambiente.</p></div></div>
 <p class="group">NOTA</p>
 <div class="item"><span class="n">6</span><div><h3>Cabecera e índice</h3><p>Título claro, firma "Equipo Seklou", tiempo de lectura y un índice para saltar a lo que importa: <b>la persona sabe qué va a encontrar y cuánto le lleva.</b></p></div></div>
 <div class="item"><span class="n">7</span><div><h3>En 20 segundos</h3><p>Tres frases arriba de todo, con la solución al final. <b>La mayoría lee en diagonal</b>, y es el tipo de respuesta breve y directa que suelen tomar los buscadores y las IA.</p></div></div>
@@ -206,7 +207,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <div class="item"><span class="n">12</span><div><h3>Video de la campaña</h3><p>Reutiliza <b>los videos que ya existen</b>: muestran el equipo funcionando en una casa real, sin producir nada nuevo.</p></div></div>
 <div class="item"><span class="n">13</span><div><h3>Tabla de modelos</h3><p>Responde "cómo elegir según el ambiente": compara los cuatro modelos por litros y metros, <b>sin hablar de precio</b>. Se edita en un solo lugar y cambia en todas las notas.</p></div></div>
 <div class="item"><span class="n">14</span><div><h3>Calculadora</h3><p>Responde la pregunta de fondo, <b>"¿cuál compro?"</b>, en diez segundos, y abre WhatsApp con el modelo y los metros ya escritos. Va en la portada y en todas las notas.</p></div></div>
-<div class="item"><span class="n">15</span><div><h3>Preguntas frecuentes</h3><p>Dudas reales de comentarios, WhatsApp y Mercado Libre. Con el marcado correcto, <b>Google puede mostrarlas en sus resultados</b> y las IA las usan como referencia.</p></div></div>
+<div class="item"><span class="n">15</span><div><h3>Preguntas frecuentes</h3><p>Dudas reales de comentarios, WhatsApp y Mercado Libre, respondidas en una línea. Con el marcado correcto, <b>buscadores y asistentes de IA entienden mejor de qué trata la nota.</b></p></div></div>
 <div class="item"><span class="n">16</span><div><h3>Cierre de cada nota</h3><p>Notas relacionadas, banda de WhatsApp y fuentes. <b>Nadie termina una nota sin un próximo paso.</b></p></div></div>
 </div>
 </div>
@@ -218,7 +219,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <div class="ring" aria-hidden="true" style="width:340px;height:340px;right:-120px;top:-170px;border-width:34px"></div>
 <p class="k" style="position:relative">CÓMO SE IMPLEMENTA</p>
 <h2 style="position:relative;max-width:760px">Una nota nueva no se diseña: se completa</h2>
-<p style="position:relative;font-size:18px;max-width:720px;margin:0 0 32px">El equipo de Contentive diseña la plantilla y los bloques una sola vez. El equipo de Seklou los carga en WordPress como bloques reutilizables, sin cambiar la funcionalidad del sitio.</p>
+<p style="position:relative;font-size:18px;max-width:720px;margin:0 0 32px">El equipo de Contentive diseña la plantilla y los bloques una sola vez, y entrega el código de la calculadora listo para usar. La carga en WordPress la hace el equipo técnico de Seklou. Además, sumamos la nota "Ventanas empañadas" ya adaptada al nuevo formato, para que sirva de ejemplo en las próximas.</p>
 <div class="steps" style="position:relative">
 <div class="step"><b>1</b><h3>Duplicar la plantilla</h3><p>La misma para guías y para el informe semanal.</p></div>
 <div class="step"><b>2</b><h3>Completar la ficha</h3><p>Título, categoría, foto y resumen.</p></div>
@@ -240,7 +241,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <p><b>De 500 a 700 palabras.</b> Si hace falta más, son dos notas.</p>
 <p><b>Títulos como preguntas reales.</b> Así se encuentran en Google y en las IA.</p>
 <p><b>Firma "Equipo Seklou",</b> también en los datos internos de la nota.</p>
-<p><b>Fotos reales</b> de la campaña o del producto en casa. Nada genérico.</p>
+<p><b>Imágenes con la estética de la marca:</b> ambientes cálidos y creíbles, con el producto tal cual es.</p>
 <p><b>Sin precios.</b> Cambian y la nota queda desactualizada.</p>
 <p><b>Todo dato con fuente.</b> Sin fuente, no se publica.</p>
 <p><b>El mismo tono de la landing:</b> cercano, en frases cortas.</p>
@@ -253,13 +254,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <div class="wrap">
 <span class="stage-tag t2">ETAPA 2 · A FUTURO</span>
 <h2>Del blog a un servicio para cada cliente</h2>
-<p class="sub">Con el blog funcionando, podemos sumar herramientas que lo convierten en un servicio para quien busca, compra y usa un Seklou. Se diseñan y se cotizan aparte, cuando decidan avanzar.</p>
+<p class="sub">Con el blog funcionando, podemos sumar herramientas que lo convierten en un servicio para quien busca, compra y usa un Seklou. Contentive diseña y planifica cada una; las que requieren programación se desarrollan junto a su equipo técnico. Se cotizan aparte, cuando decidan avanzar.</p>
 <div class="opts">
-<div class="opt"><div class="opt-h"><span class="opt-i"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Monitor de humedad del AMBA</h3></div><p class="have">El informe semanal pasa a tener diseño propio, con indicadores y gráfico que se actualizan solos con datos meteorológicos. En la portada, un aviso del día: humedad actual y riesgo de condensación.</p><p class="gain"><b>Lo que gana Seklou:</b> Seklou se vuelve la fuente a la que la gente consulta antes de abrir las ventanas o tender la ropa. Es una razón diaria para entrar al sitio.</p></div>
-<div class="opt"><div class="opt-h"><span class="opt-i"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5M11 8.5v5"/></svg></span><h3>Diagnóstico interactivo de la casa</h3></div><p class="have">La calculadora evoluciona a un asesor: la persona marca lo que ve en su casa con fotos de referencia y recibe su diagnóstico, la guía para leer y el modelo recomendado.</p><p class="gain"><b>Lo que gana Seklou:</b> cada consulta por WhatsApp llega con el caso completo: ambiente, metros, síntomas y modelo. Menos ida y vuelta, más ventas cerradas.</p></div>
-<div class="opt"><div class="opt-h"><span class="opt-i"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1V14M12 17h.01"/></svg></span><h3>Centro de ayuda para quienes ya compraron</h3></div><p class="have">Guías de uso por modelo con videos cortos: dónde ubicar el equipo, cómo usar la app y el WiFi, cómo limpiar el filtro y vaciar el depósito.</p><p class="gain"><b>Lo que gana Seklou:</b> menos consultas repetidas en posventa, clientes que aprovechan todo lo que trae el equipo y una mejor experiencia después de la compra.</p></div>
-<div class="opt"><div class="opt-h"><span class="opt-i"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><h3>Casas reales con resultados medidos</h3></div><p class="have">Historias de clientes con el antes y el después, y la humedad que marca el propio equipo en cada etapa.</p><p class="gain"><b>Lo que gana Seklou:</b> prueba concreta de que funciona, en casas como la de quien está leyendo. Es el argumento que más convence a quien está por decidir.</p></div>
-<div class="opt"><div class="opt-h"><span class="opt-i"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Posicionamiento en Google y en las IA</h3></div><p class="have">Datos estructurados en todo el blog y un informe mensual de cómo aparece Seklou cuando alguien pregunta en Google o en una IA por deshumidificadores y humedad en casa.</p><p class="gain"><b>Lo que gana Seklou:</b> que Seklou sea la marca que aparece y se recomienda cuando la gente busca una solución, con un seguimiento claro mes a mes.</p></div>
+<div class="opt"><div class="opt-h"><span class="opt-i"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><h3>Monitor de humedad del AMBA</h3></div><p class="have">El informe semanal pasa a tener diseño propio, con indicadores y gráfico que se actualizan solos con datos meteorológicos. En la portada, un aviso del día: humedad actual y riesgo de condensación.</p><p class="gain"><b>Lo que busca:</b> que Seklou sea la fuente que la gente consulta antes de abrir las ventanas o tender la ropa, con una razón diaria para entrar al sitio.</p></div>
+<div class="opt"><div class="opt-h"><span class="opt-i"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8.5 11h5M11 8.5v5"/></svg></span><h3>Diagnóstico interactivo de la casa</h3></div><p class="have">La calculadora evoluciona a un asesor: la persona marca lo que ve en su casa con fotos de referencia y recibe su diagnóstico, la guía para leer y el modelo recomendado.</p><p class="gain"><b>Lo que busca:</b> que cada consulta por WhatsApp llegue con el caso completo (ambiente, metros, síntomas y modelo), para responder más rápido y con menos ida y vuelta.</p></div>
+<div class="opt"><div class="opt-h"><span class="opt-i"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.3 2.4c-.5.2-.8.6-.8 1.1V14M12 17h.01"/></svg></span><h3>Centro de ayuda para quienes ya compraron</h3></div><p class="have">Guías de uso por modelo con videos cortos: dónde ubicar el equipo, cómo usar la app y el WiFi, cómo limpiar el filtro y vaciar el depósito.</p><p class="gain"><b>Lo que busca:</b> reducir las consultas repetidas de posventa y que cada cliente aproveche todo lo que trae su equipo.</p></div>
+<div class="opt"><div class="opt-h"><span class="opt-i"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></span><h3>Casas reales con resultados medidos</h3></div><p class="have">Historias de clientes con el antes y el después, y la humedad que marca el propio equipo en cada etapa.</p><p class="gain"><b>Lo que busca:</b> mostrar con casos concretos cómo funciona en casas parecidas a la de quien está leyendo, justo cuando está por decidir.</p></div>
 </div>
 <p class="note" style="margin:18px 0 0">Los <b>íconos propios</b> y la <b>imagen para compartir cada nota</b> se resuelven dentro del universo de marca que ya estamos desarrollando, para que el blog use los mismos recursos que el resto de Seklou.</p>
 </div>
@@ -274,7 +274,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <p style="position:relative;font-size:18px;max-width:760px;margin:0 0 32px">Las notas del blog son contenido que ya existe. Con una base de datos propia se convierten en un canal directo con los clientes, que funciona en paralelo a las redes y no depende del algoritmo.</p>
 <div class="pillars">
 <div class="pillar"><h3>Newsletter mensual por mail</h3><p>Cada mes llega a los clientes la nota del mes, el dato, el modelo recomendado para la temporada y una pregunta real de la comunidad.</p><p><span class="why-l">Por qué:</span> reutiliza lo que ya produce el blog y mantiene a Seklou presente entre compra y compra, también para recomendarlo o sumarse al programa de afiliados.</p></div>
-<div class="pillar"><h3>Base de datos propia, con permiso</h3><p>Se arma con quienes compran en la web, piden cotización en la landing o escriben por WhatsApp, siempre con su consentimiento.</p><p><span class="why-l">Mercado Libre:</span> no permite usar los datos de sus compradores para enviar publicidad. Para sumarlos, proponemos una tarjeta con QR que viaja con el equipo, para registrar la garantía y recibir consejos de uso.</p></div>
+<div class="pillar"><h3>Base de datos propia, con permiso</h3><p>Se arma con quienes compran en la web, piden cotización en la landing o escriben por WhatsApp, siempre con su consentimiento.</p><p><span class="why-l">Mercado Libre:</span> no permite usar los datos de sus compradores para enviar publicidad. Para sumarlos, proponemos una tarjeta con QR que viaja con el equipo, para registrar la garantía y recibir consejos de uso.</p><p>La base se arma con consentimiento y bajo la normativa vigente de protección de datos. La plataforma de envíos corre por cuenta de Seklou.</p></div>
 </div>
 <p style="position:relative;margin:28px 0 0;font-size:16px;font-weight:700;color:#FFFFFF">Los envíos del año, coordinados con el plan de redes</p>
 <div class="timeline">
@@ -297,10 +297,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <h2>Lo que necesitamos validar con ustedes</h2>
 </div>
 <div class="check">
-<div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F6FBF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b style="color:#0E2A47">Criterio de la calculadora.</b> Proponemos que el baño sume 20 %, el lavadero y el sótano 30 %, y que la humedad media o alta sume 20 % o 40 %. Lo ajustamos con la experiencia de ustedes.</span></div>
-<div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F6FBF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b style="color:#0E2A47">Metros del OL08.</b> Tomamos 20 m², a partir de sus 60 m³ con techo de 3 m, la misma relación que tienen los otros modelos.</span></div>
-<div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F6FBF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b style="color:#0E2A47">Quién escribe las notas</b> y con qué frecuencia, incluido el informe semanal.</span></div>
-<div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F6FBF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b style="color:#0E2A47">Fotos.</b> El boceto usa las imágenes que ya están en el sitio. En la versión final van fotos reales de la campaña.</span></div>
+<div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#1F6FBF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b style="color:#0E2A47">Equipo técnico.</b> Que su desarrollador confirme que puede cargar estos bloques y la calculadora en la plantilla actual del sitio.</span></div>
 </div>
 </div>
 </section>
@@ -312,7 +309,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center">
 <a class="btn btn-d" href="portada.html">Ver la portada</a>
 <a class="btn btn-l" href="nota.html">Ver una nota modelo</a>
-<a class="btn btn-l" href="nota-celular.html">Ver en el celular</a>
+<a class="btn btn-l" href="celular.html">Ver en el celular</a>
 </div>
 </div>
 </section>

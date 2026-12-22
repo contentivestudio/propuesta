@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Seklou y TecnoTips, enero a marzo 2027</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face{font-family:'Google Sans Flex';font-weight:400;font-style:normal;font-display:block;src:url(fuentes/google-sans-flex-400.woff2) format('woff2')}
+@font-face{font-family:'Google Sans Flex';font-weight:500;font-style:normal;font-display:block;src:url(fuentes/google-sans-flex-500.woff2) format('woff2')}
+@font-face{font-family:'Google Sans Flex';font-weight:700;font-style:normal;font-display:block;src:url(fuentes/google-sans-flex-700.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:500;font-style:normal;font-display:block;src:url(fuentes/montserrat-500.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:700;font-style:normal;font-display:block;src:url(fuentes/montserrat-700.woff2) format('woff2')}
+@font-face{font-family:'Montserrat';font-weight:900;font-style:normal;font-display:block;src:url(fuentes/montserrat-900.woff2) format('woff2')}
+@font-face{font-family:'Bebas Neue';font-weight:400;font-style:normal;font-display:block;src:url(fuentes/bebas-neue-400.woff2) format('woff2')}
+
+*{margin:0;box-sizing:content-box}
+html,body{height:100%;overflow:hidden;background:#0b0d12;-webkit-text-size-adjust:none}
+#escena{position:fixed;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;overflow:hidden;background:#0b0d12;transform-origin:50% 50%}
+#escena>section{position:absolute!important;left:0;top:0;width:1920px!important;height:1080px!important;box-sizing:border-box!important;overflow:hidden!important;isolation:isolate;visibility:hidden;display:none}
+#escena>section.activa,#escena>section.sale{visibility:visible;display:flex}
+#escena p,#escena li,#escena h1,#escena h2,#escena h3{overflow-wrap:break-word;text-wrap:pretty}
+:where(#escena) h3{font-size:44px;font-weight:600}
+#escena img,#escena video,#escena svg{display:block}
+.forma{overflow:visible}
+.marco iframe{border:0;width:100%;height:100%;display:block;background:transparent;pointer-events:none}
+.atras{z-index:-1}
+.fragment{opacity:0;visibility:hidden}
+.fragment.visible{opacity:1;visibility:visible}
+.quieto *{animation-duration:.001s!important;animation-delay:0s!important}
+:root {
+  --navy:#0E2A47; --azul:#0F6DB4; --celeste:#00B0F1; --hielo:#F1F7FC; --ambar:#FFC21A; --gris:#47607A; --nube:#FBFDFF; --linea:#C6DCED;
+  --tinta:#17181D; --cian:#00ADEF; --electrico:#1450C8; --papel:#F4F9FC; --rojo:#D93A25; --humo:#525C67; --raya:#CFE3EE;
+}
+body {font-family:"Google Sans Flex", Arial, sans-serif; line-height:1.35}
+section {padding:104px 112px 96px; display:flex; flex-direction:column; gap:44px}
+h1 {font-size:112px; line-height:1.02; font-weight:700}
+h2 {font-size:64px; line-height:1.08; font-weight:700; max-width:1460px}
+h3 {font-size:40px; line-height:1.15; font-weight:700}
+p {font-size:32px}
+
+.s {background:var(--hielo); color:var(--navy)}
+.t {background:var(--papel); color:var(--tinta); font-family:"Montserrat", Arial, sans-serif}
+.t h2 {font-weight:900; font-size:54px; line-height:1.12; max-width:1500px}
+.t h3 {font-weight:900; font-size:34px}
+.t p {font-size:30px; font-weight:500}
+.c {background:var(--nube); color:var(--navy)}
+.logo {position:absolute; left:1638px; top:64px; width:170px; height:66px; object-fit:contain}
+
+.chica {font-size:26px; color:var(--gris)}
+.t .chica {color:var(--humo)}
+.num {font-size:128px; line-height:1; font-weight:700; color:var(--azul)}
+.t .num {font-family:"Montserrat", Arial, sans-serif; font-weight:900; color:var(--electrico)}
+.bebas {font-family:"Bebas Neue", Arial, sans-serif; line-height:1}
+.pildora {display:inline-block; background:var(--azul); color:var(--nube); font-weight:700; border-radius:60px; padding:10px 36px}
+
+@keyframes sube {from {opacity:0; transform:translateY(46px)} to {opacity:1; transform:none}}
+@keyframes baja {from {opacity:0; transform:translateY(-60px)} to {opacity:1; transform:none}}
+@keyframes izq {from {opacity:0; transform:translateX(-140px)} to {opacity:1; transform:none}}
+@keyframes der {from {opacity:0; transform:translateX(140px)} to {opacity:1; transform:none}}
+@keyframes salta {0% {opacity:0; transform:scale(.6)} 70% {opacity:1; transform:scale(1.06)} 100% {opacity:1; transform:scale(1)}}
+@keyframes sello {0% {opacity:0; transform:scale(2.4) rotate(-14deg)} 60% {opacity:1; transform:scale(.94) rotate(-5deg)} 100% {opacity:1; transform:scale(1) rotate(-6deg)}}
+@keyframes crece {from {opacity:0; clip-path:inset(0 100% 0 0)} to {opacity:1; clip-path:inset(0 0 0 0)}}
+@keyframes levanta {from {opacity:0; clip-path:inset(100% 0 0 0)} to {opacity:1; clip-path:inset(0 0 0 0)}}
+@keyframes golpe {0% {opacity:0; transform:translateX(520px) rotate(8deg)} 60% {opacity:1; transform:translateX(-26px) rotate(-3deg)} 80% {transform:translateX(12px) rotate(1deg)} 100% {opacity:1; transform:none}}
+@keyframes gancho {0% {opacity:0; transform:translateX(-520px) rotate(-8deg)} 60% {opacity:1; transform:translateX(26px) rotate(3deg)} 80% {transform:translateX(-12px) rotate(-1deg)} 100% {opacity:1; transform:none}}
+@keyframes tiembla {0% {transform:none} 20% {transform:translateX(18px) rotate(2deg)} 40% {transform:translateX(-14px) rotate(-2deg)} 60% {transform:translateX(9px) rotate(1deg)} 80% {transform:translateX(-5px)} 100% {transform:none}}
+@property --n {syntax:'<integer>';inherits:false;initial-value:0}
+@keyframes count {from {--n:0}}
+
+.n {animation:count 1.2s ease-out both}
+.sube {animation:sube .6s cubic-bezier(.2,.8,.2,1) both}
+.baja {animation:baja .6s cubic-bezier(.2,.8,.2,1) both}
+.izq {animation:izq .7s cubic-bezier(.2,.8,.2,1) both}
+.der {animation:der .7s cubic-bezier(.2,.8,.2,1) both}
+.salta {animation:salta .55s ease-out both}
+.crece {animation:crece .9s cubic-bezier(.3,.7,.2,1) both}
+.levanta {animation:levanta .8s cubic-bezier(.3,.7,.2,1) both}
+.golpe {animation:golpe .8s ease-out both}
+.gancho {animation:gancho .8s ease-out both}
+.d1 {animation-delay:.12s} .d2 {animation-delay:.24s} .d3 {animation-delay:.36s} .d4 {animation-delay:.48s} .d5 {animation-delay:.6s} .d6 {animation-delay:.75s} .d7 {animation-delay:.95s}
+.fragment.visible.v-sube {animation:sube .55s cubic-bezier(.2,.8,.2,1) both}
+.fragment.visible.v-salta {animation:salta .5s ease-out both}
+.fragment.visible.v-sello {animation:sello .5s ease-out both}
+
+.panel {position:absolute; box-sizing:border-box}
+.fila {display:grid; align-items:center; gap:36px}
+.tarjeta {background:var(--nube); border:2px solid var(--linea); border-radius:32px; padding:36px 40px; box-sizing:border-box}
+.t .tarjeta {border-color:var(--raya)}
+.foto {object-fit:cover; border-radius:28px}
+
+.preguntas {display:flex; flex-direction:column; gap:26px}
+.preguntas .fila {grid-template-columns:96px minmax(0,1fr); gap:40px; background:#E9F3FA; border-radius:28px; padding:34px 44px}
+.preguntas .nro {font-size:80px; line-height:1; font-weight:700; color:var(--azul)}
+.preguntas .preg {font-size:42px; line-height:1.25; font-weight:500}
+
+.barra {display:grid; grid-template-columns:300px 860px minmax(0,1fr); gap:28px; align-items:center}
+.barra .nom {font-size:34px; font-weight:500}
+.barra .val {font-size:64px; line-height:1; font-weight:700}
+.barra .riel {background:#D9E8F4; border-radius:18px; height:86px; width:860px}
+
+.meses {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px}
+.mes {display:flex; flex-direction:column; gap:18px}
+.mes .foto {width:100%; height:470px}
+.mes .cual {font-size:30px; font-weight:700; color:var(--azul)}
+.t .mes .cual {color:var(--electrico)}
+.mes .que {font-size:30px}
+
+.grupos {display:flex; flex-direction:column}
+.grupo {display:grid; grid-template-columns:330px minmax(0,1fr) 420px; gap:40px; align-items:center; border-top:2px solid var(--linea); padding:25px 0}
+.t .grupo {border-color:var(--raya)}
+.grupo .g1 {font-size:34px; line-height:1.15; font-weight:700; color:var(--azul)}
+.t .grupo .g1 {font-weight:900; font-size:32px; color:var(--electrico)}
+.grupo .g2 {font-size:30px; line-height:1.35}
+.t .grupo .g2 {font-size:27px; font-weight:500}
+.grupo .g3 {font-size:30px; line-height:1.3; font-weight:500; color:var(--gris)}
+.t .grupo .g3 {font-size:27px; color:var(--humo)}
+
+.pruebas {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px}
+.prueba {display:flex; flex-direction:column; gap:22px; padding:40px 40px 44px}
+.prueba .chapa {align-self:flex-start; background:var(--ambar); color:var(--navy); font-size:44px; line-height:1; font-weight:700; border-radius:16px; padding:18px 26px}
+.prueba .dato {font-size:30px; line-height:1.4}
+
+.paso {padding-top:64px; gap:34px}
+.ruta {display:flex; gap:10px}
+.ruta p {font-family:"Google Sans Flex", Arial, sans-serif; font-size:24px; line-height:1.25; font-weight:500; color:var(--gris); background:#E1ECF5; border-radius:30px; padding:9px 20px}
+.ruta .aqui {background:var(--azul); color:var(--nube); font-weight:700}
+.t .ruta .aqui {background:var(--electrico)}
+.logo {top:56px}
+
+.conmes {padding-left:680px}
+.panelmes {position:absolute; left:0; top:0; width:600px; height:1080px; background:var(--azul)}
+.t .panelmes {background:var(--cian)}
+.panelmes .m1 {position:absolute; left:60px; top:584px; width:500px; font-size:104px; line-height:1.05; font-weight:700; color:var(--nube)}
+.panelmes .m2 {position:absolute; left:60px; top:712px; width:480px; font-size:28px; line-height:1.3; font-weight:500; color:#D5EAFA}
+.panelmes .m3 {position:absolute; left:60px; top:766px; width:490px; font-size:52px; line-height:1.14; font-weight:700; color:var(--nube)}
+.t .panelmes .m1 {font-weight:900; font-size:88px; color:var(--tinta)}
+.t .panelmes .m2 {font-size:26px; color:var(--tinta)}
+.t .panelmes .m3 {font-weight:900; font-size:46px; color:var(--tinta)}
+
+.lista {display:flex; flex-direction:column}
+.item {display:grid; grid-template-columns:330px minmax(0,1fr); gap:36px; border-top:2px solid var(--linea); padding:24px 0}
+.t .item {border-color:var(--raya)}
+.item .i1 {font-size:36px; line-height:1.18; font-weight:700; color:var(--azul)}
+.item .i2 {font-size:31px; line-height:1.36}
+.t .item .i1 {font-size:32px; font-weight:900; color:var(--electrico)}
+.t .item .i2 {font-size:27px; line-height:1.4}
+
+.porque {display:flex; flex-direction:column; gap:28px}
+.razon {display:grid; grid-template-columns:640px minmax(0,1fr); gap:56px; align-items:center; background:var(--nube); border:2px solid var(--linea); border-radius:32px; padding:40px 48px; box-sizing:border-box}
+.t .razon {border-color:var(--raya)}
+.razon .r1 {font-size:52px; line-height:1.12; font-weight:700; color:var(--azul)}
+.t .razon .r1 {font-size:44px; font-weight:900; color:var(--electrico)}
+.razon .r2 {font-size:36px; line-height:1.35}
+.t .razon .r2 {font-size:31px; line-height:1.4}
+
+.camino {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:44px}
+.tramo {display:flex; flex-direction:column; gap:20px}
+.tramo .c1 {font-size:40px; line-height:1.15; font-weight:700; color:var(--azul)}
+.t .tramo .c1 {font-size:34px; font-weight:900; color:var(--electrico)}
+.tramo .c2 {font-size:31px; line-height:1.35}
+.t .tramo .c2 {font-size:27px; line-height:1.4}
+
+body{font-family:"Google Sans Flex",Arial,sans-serif}
+#barra{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:4px;background:#14171fe8;color:#fff;border-radius:40px;padding:6px 10px;font:500 15px/1 "Google Sans Flex",Arial,sans-serif;z-index:20;transition:opacity .3s}
+#barra button{all:unset;cursor:pointer;min-width:42px;height:42px;display:grid;place-items:center;border-radius:50%}
+#barra button:hover,#barra button:focus-visible{background:#ffffff26}
+#barra svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#cuenta{min-width:66px;text-align:center;font-variant-numeric:tabular-nums}
+.oculta{opacity:0;pointer-events:none}
+#indice{position:fixed;inset:0;background:#0b0d12f5;color:#fff;z-index:30;overflow:auto;padding:28px 20px 90px;display:none;font-family:"Google Sans Flex",Arial,sans-serif}
+#indice.abierto{display:block}
+#indice>div{max-width:820px;margin:0 auto}
+#indice h4{font-size:15px;font-weight:700;color:#00B0F1;margin:26px 0 8px}
+#indice button[data-ir]{all:unset;cursor:pointer;display:grid;grid-template-columns:44px 1fr;align-items:baseline;width:100%;padding:12px 0;font-size:18px;line-height:1.3;border-top:1px solid #ffffff1f;box-sizing:border-box}
+#indice button[data-ir]:hover,#indice button[data-ir]:focus-visible{color:#FFC21A}
+#indice i{font-style:normal;opacity:.6;font-variant-numeric:tabular-nums}
+#cerrar{all:unset;cursor:pointer;position:fixed;right:18px;top:16px;font-size:16px;padding:12px 18px;background:#ffffff1f;border-radius:30px}
+#gira{position:fixed;left:0;right:0;top:12%;text-align:center;color:#cfd8e3;font:500 16px/1.4 "Google Sans Flex",Arial,sans-serif;padding:0 24px;display:none}
+@media (orientation:portrait) and (max-width:700px){#gira{display:block}}
+</style>
+</head>
+<body>
+<div id="gira">Girá el celular para verla más grande.</div>
+<main id="escena">
+<section id="portada" class="c" lang="es-AR" data-transition="push" data-transition-style="uncover 800ms">
+<div class="panel izq" style="left:0;top:0;width:960px;height:740px;background:#0F6DB4">
+<img src="img/s_living_43.jpg" alt="Deshumidificador Seklou en un living con una pared azul" style="position:absolute;left:0;top:0;width:960px;height:740px;object-fit:cover">
+<div style="position:absolute;left:112px;top:64px;width:360px;height:152px;box-sizing:border-box;padding:28px 40px;background:#FBFDFF;border-radius:28px"><img src="img/ls_color.png" alt="Logo de Seklou Technology" style="width:280px;height:96px;object-fit:contain"></div>
+</div>
+<div class="panel der" style="left:960px;top:0;width:960px;height:740px;background:#00ADEF">
+<svg class="forma " style="position:absolute;left:560px;top:430px;width:130px;height:190px;;fill:#17181D" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M55 0 L10 55 L45 55 L30 100 L90 38 L54 38 L78 0 Z"/></svg>
+<svg class="forma " style="position:absolute;left:720px;top:470px;width:90px;height:132px;;fill:#FBFDFF" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M55 0 L10 55 L45 55 L30 100 L90 38 L54 38 L78 0 Z"/></svg>
+<img src="img/martina_izq.webp" alt="Martina con guantes de boxeo junto a la bolsa Cobra Bag de TecnoTips" style="position:absolute;left:0;top:20px;width:480px;height:720px;object-fit:cover">
+<img src="img/lt_white.png" alt="Logo de TecnoTips" style="position:absolute;left:540px;top:180px;width:340px;height:122px;object-fit:contain">
+</div>
+<div class="panel sube d4" style="left:0;top:740px;width:1920px;height:340px;background:#FBFDFF;padding:52px 112px;display:flex;flex-direction:column;gap:18px">
+<h1 style="font-size:136px">Enero a marzo 2027</h1>
+<p style="font-size:42px;color:#47607A">Las campañas de Seklou y TecnoTips para el primer trimestre</p>
+</div>
+</section>
+<section id="recorrido" class="c" lang="es-AR" data-transition="fade">
+<h2 class="sube">Hoy vemos cuatro cosas</h2>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px">
+<div class="sube d1" style="height:720px;box-sizing:border-box;background:#E9F3FA;border-radius:36px;padding:48px 40px;display:flex;flex-direction:column;justify-content:space-between"><p style="font-size:120px;line-height:1;font-weight:700;color:#0F6DB4">1</p><div><h3 style="font-size:46px">Qué quieren lograr en 2027</h3><p style="margin-top:20px;font-size:32px;line-height:1.35;color:#47607A">Primero los escuchamos a ustedes.</p></div></div>
+<div class="sube d2" style="height:720px;box-sizing:border-box;background:#0E2A47;border-radius:36px;padding:48px 40px;display:flex;flex-direction:column;justify-content:space-between"><p style="font-size:120px;line-height:1;font-weight:700;color:#00B0F1">2</p><div><img src="img/ls_white.png" alt="Seklou" style="width:290px;height:112px;object-fit:contain"><p style="margin-top:26px;font-size:32px;line-height:1.35;color:#FBFDFF">La campaña completa, de enero a marzo.</p></div></div>
+<div class="sube d3" style="height:720px;box-sizing:border-box;background:#00ADEF;border-radius:36px;padding:48px 40px;display:flex;flex-direction:column;justify-content:space-between"><p style="font-size:120px;line-height:1;font-weight:700;color:#17181D">3</p><div><img src="img/lt_ink.png" alt="TecnoTips" style="width:310px;height:112px;object-fit:contain"><p style="margin-top:26px;font-size:32px;line-height:1.35;color:#17181D">La campaña completa, de enero a marzo.</p></div></div>
+<div class="sube d4" style="height:720px;box-sizing:border-box;background:#E9F3FA;border-radius:36px;padding:48px 40px;display:flex;flex-direction:column;justify-content:space-between"><p style="font-size:120px;line-height:1;font-weight:700;color:#0F6DB4">4</p><div><h3 style="font-size:46px">Qué definimos hoy</h3><p style="margin-top:20px;font-size:32px;line-height:1.35;color:#47607A">Lo que aprueban y lo que nos falta.</p></div></div>
+</div>
+</section>
+<section id="objetivos" class="c" lang="es-AR" data-transition="push" data-transition-style="wipe right 800ms">
+<h2 class="sube">Primero ustedes:<br>¿qué quieren lograr en 2027?</h2>
+<div class="preguntas">
+<div class="fila sube d2">
+<p class="nro">1</p>
+<p class="preg">¿Qué tiene que pasar de acá a marzo para que digan “valió la pena”?</p>
+</div>
+<div class="fila fragment v-sube">
+<p class="nro">2</p>
+<p class="preg">¿Qué producto quieren vender más en cada marca?</p>
+</div>
+<div class="fila fragment v-sube">
+<p class="nro">3</p>
+<p class="preg">¿Cuántos afiliados tiene Seklou hoy y a cuántos quieren llegar?</p>
+</div>
+<div class="fila fragment v-sube">
+<p class="nro">4</p>
+<p class="preg">¿Qué promociones tienen pensadas de acá a marzo?</p>
+</div>
+</div>
+</section>
+<section id="s-apertura" lang="es-AR" style="background:#0E2A47;color:#FBFDFF;justify-content:center;gap:56px" data-transition="fade">
+<svg class="forma salta" style="position:absolute;left:1010px;top:60px;width:960px;height:960px;;fill:#0F6DB4" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg>
+<svg class="forma salta d1" style="position:absolute;left:1110px;top:160px;width:760px;height:760px;;fill:#00B0F1" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg>
+<img class="sube d2" src="img/andy2.webp" alt="Andy, de la familia Seklou, se acomoda los anteojos de sol" style="position:absolute;left:1210px;top:50px;width:560px;height:1030px;object-fit:cover">
+<img class="izq" src="img/ls_white.png" alt="Logo de Seklou Technology en blanco" style="width:660px;height:252px;object-fit:contain">
+<h2 class="sube d1" style="font-size:52px;max-width:860px">Lo vemos en cinco pasos</h2>
+<ol style="font-size:42px;line-height:1.5;font-weight:500;color:#D5EAFA;padding-left:56px" class="sube d3">
+<li>Cómo venimos</li>
+<li>La idea de la campaña</li>
+<li>Qué sale cada mes</li>
+<li>Dónde se ve</li>
+<li>Qué esperamos lograr</li>
+</ol>
+</section>
+<section id="s-numeros" class="s paso" lang="es-AR" data-transition="fade">
+<img class="logo" src="img/ls_color.png" alt="Logo de Seklou">
+<div class="ruta"><p class="aqui">Cómo venimos</p><p>La idea</p><p>Mes a mes</p><p>Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube">En 2026, los videos de Seklou<br>en Instagram se vieron 63.872 veces</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px">
+<div class="tarjeta sube d1" style="padding:56px 48px"><p class="num n" style="font-size:150px">126</p><p style="margin-top:28px;font-size:38px;line-height:1.3">videos publicados en el año</p></div>
+<div class="tarjeta sube d2" style="padding:56px 48px"><p class="num n" style="font-size:150px">507</p><p style="margin-top:28px;font-size:38px;line-height:1.3">vistas por video, en promedio</p></div>
+<div class="tarjeta sube d3" style="padding:56px 48px"><p class="num n" style="font-size:150px">668</p><p style="margin-top:28px;font-size:38px;line-height:1.3">veces alguien compartió uno</p></div>
+</div>
+<p class="fragment v-sube" style="font-size:40px;line-height:1.3;font-weight:500;background:#E1EEF8;border-radius:28px;padding:32px 44px">Este es el punto de partida. Contra estos números vamos a medir la campaña.</p>
+<p class="chica">Datos de Metricool, del 1/1 al 22/12/2026. No incluye historias ni publicidad.</p>
+</section>
+<section id="s-cambio" class="s paso" lang="es-AR" data-transition="fade">
+<img class="logo" src="img/ls_color.png" alt="Logo de Seklou">
+<div class="ruta"><p class="aqui">Cómo venimos</p><p>La idea</p><p>Mes a mes</p><p>Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube">En noviembre cambiamos el plan<br>y la gente empezó a participar</h2>
+<p class="sube d1" style="font-size:36px">De todo lo que pasó en 2026, cuánto fue en noviembre y diciembre:</p>
+<div style="display:flex;flex-direction:column;gap:36px">
+<div class="barra">
+<p class="nom">Videos publicados</p>
+<div class="riel"><div class="crece d2" style="width:301px;height:86px;background:#9CC3E2;border-radius:18px"></div></div>
+<p class="val sube d3" style="color:#47607A">35 %</p>
+</div>
+<div class="barra">
+<p class="nom">Comentarios</p>
+<div class="riel"><div class="crece d4" style="width:636px;height:86px;background:#00B0F1;border-radius:18px"></div></div>
+<p class="val sube d5" style="color:#0F6DB4">74 %</p>
+</div>
+<div class="barra">
+<p class="nom">Compartidos</p>
+<div class="riel"><div class="crece d6" style="width:783px;height:86px;background:#0F6DB4;border-radius:18px"></div></div>
+<p class="val sube d7" style="color:#0F6DB4">91 %</p>
+</div>
+</div>
+<p class="fragment v-sube" style="font-size:40px;line-height:1.3;font-weight:500;background:#E1EEF8;border-radius:28px;padding:32px 44px">En solo dos meses se juntaron tres de cada cuatro comentarios y casi todos los compartidos del año.</p>
+</section>
+<section id="s-funciona" class="s paso" lang="es-AR" data-transition="fade">
+<img class="logo" src="img/ls_color.png" alt="Logo de Seklou">
+<div class="ruta"><p class="aqui">Cómo venimos</p><p>La idea</p><p>Mes a mes</p><p>Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube">Dos cosas funcionaron mejor<br>que el resto</h2>
+<div style="display:flex;flex-direction:column;gap:34px">
+<div class="sube d1"><p style="font-size:36px;font-weight:500">Un video promedio</p><div style="display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:center;margin-top:10px"><div class="crece d2" style="width:253px;height:84px;background:#9CC3E2;border-radius:18px"></div><p style="font-size:56px;line-height:1;font-weight:700;color:#47607A">507 vistas</p></div></div>
+<div class="sube d3"><p style="font-size:36px;font-weight:500"><b>1. La familia en cámara</b></p><div style="display:grid;grid-template-columns:707px minmax(0,1fr);gap:28px;align-items:center;margin-top:10px"><div class="crece d4" style="width:700px;height:84px;background:#00B0F1;border-radius:18px"></div><p style="font-size:56px;line-height:1;font-weight:700;color:#0F6DB4">unas 1.400 vistas</p></div></div>
+<div class="sube d5"><p style="font-size:36px;font-weight:500"><b>2. Responder una duda:</b> “¿Cuánto consume un Seklou?”</p><div style="display:grid;grid-template-columns:1149px minmax(0,1fr);gap:28px;align-items:center;margin-top:10px"><div class="crece d6" style="width:1142px;height:84px;background:#0F6DB4;border-radius:18px"></div><p style="font-size:56px;line-height:1;font-weight:700;color:#0F6DB4">2.284 vistas</p></div></div>
+</div>
+<p class="fragment v-sube" style="font-size:40px;line-height:1.3;font-weight:700;color:#FBFDFF;background:#0E2A47;border-radius:28px;padding:34px 44px">Por eso la campaña usa las dos: la familia y respuestas a dudas reales.</p>
+</section>
+<section id="s-humedad" lang="es-AR" style="background:#0E2A47;color:#FBFDFF;justify-content:flex-end" data-transition="push" data-transition-style="wipe right 1100ms">
+<img src="img/s_ventana.jpg" alt="Ventana empañada con gotas de agua y la ciudad detrás" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:0;top:0;width:1920px;height:1080px;background:#0E2A4799"></div>
+<div class="marco" style="position:absolute;left:0;top:0;width:1920px;height:1080px" data-doc="&lt;!doctype html&gt;
+&lt;style&gt;html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block;width:1920px;height:1080px}&lt;/style&gt;
+&lt;canvas id=&quot;c&quot; width=&quot;1920&quot; height=&quot;1080&quot;&gt;&lt;/canvas&gt;
+&lt;script&gt;
+const c=document.getElementById(&#x27;c&#x27;),x=c.getContext(&#x27;2d&#x27;),W=1920,H=1080,mq=matchMedia(&#x27;(prefers-reduced-motion: reduce)&#x27;);
+let s=7;const r=()=&gt;(s=(s*16807)%2147483647)/2147483647;
+const f=document.createElement(&#x27;canvas&#x27;);f.width=W;f.height=H;const g=f.getContext(&#x27;2d&#x27;);
+function gota(k,X,Y,R,a){k.globalAlpha=a;const q=k.createLinearGradient(X,Y-R*1.2,X,Y+R*1.2);q.addColorStop(0,&#x27;rgba(10,30,52,.75)&#x27;);q.addColorStop(.55,&#x27;rgba(150,196,226,.45)&#x27;);q.addColorStop(1,&#x27;rgba(245,252,255,.95)&#x27;);k.fillStyle=q;k.beginPath();k.ellipse(X,Y,R*.86,R*1.12,0,0,7);k.fill();k.fillStyle=&#x27;rgba(255,255,255,.9)&#x27;;k.beginPath();k.ellipse(X-R*.3,Y-R*.45,R*.16,R*.24,.5,0,7);k.fill();k.globalAlpha=1}
+for(let i=0;i&lt;420;i++)gota(g,r()*W,r()*H,2+r()*r()*11,.75);
+const d=[];for(let i=0;i&lt;30;i++)d.push({x:r()*W,y:r()*H*1.2-H*.3,r:9+r()*12,v:0,t:r()*3,p:r()*2+.4,e:[]});
+let u=0;
+function paso(dt){for(const o of d){o.t-=dt;if(o.t&lt;0){o.v=o.v&gt;40?12+r()*20:150+r()*330;o.t=.25+r()*o.p}const n=o.v*dt;o.y+=n;o.x+=Math.sin(o.y*.02+o.r)*n*.06;if(n&gt;1.2&amp;&amp;r()&lt;.4)o.e.push({x:o.x+(r()-.5)*4,y:o.y-o.r,r:1.5+r()*o.r*.32,a:.8});for(const m of o.e)m.a-=dt*.22;o.e=o.e.filter(m=&gt;m.a&gt;0);if(o.y&gt;H+60){o.y=-40-r()*260;o.x=r()*W;o.r=9+r()*12}}}
+function dibuja(){x.clearRect(0,0,W,H);x.drawImage(f,0,0);for(const o of d){for(const m of o.e)gota(x,m.x,m.y,m.r,m.a);gota(x,o.x,o.y,o.r,.95)}}
+let id=0;function loop(t){const dt=Math.min(.05,(t-u)/1000||0);u=t;paso(dt);dibuja();id=requestAnimationFrame(loop)}
+function arranca(){cancelAnimationFrame(id);if(mq.matches){for(let i=0;i&lt;60;i++)paso(.03);dibuja()}else id=requestAnimationFrame(loop)}
+mq.addEventListener(&#x27;change&#x27;,arranca);dibuja();arranca();
+&lt;/script&gt;
+"></div>
+<h2 class="sube d2" style="font-size:190px;line-height:.98;max-width:1700px">Lo que mata<br>es la humedad.</h2>
+</section>
+<section id="s-encasa" lang="es-AR" style="background:#1F4468;color:#FBFDFF" data-transition="fade">
+<img src="img/s_living.jpg" alt="Living seco y luminoso con un deshumidificador Seklou" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover">
+<h2 class="salta d4" style="font-size:190px;line-height:.98;max-width:1100px">En esta<br>casa, no.</h2>
+</section>
+<section id="s-porque" class="s paso" lang="es-AR" data-transition="fade">
+<img class="logo" src="img/ls_color.png" alt="Logo de Seklou">
+<div class="ruta"><p>Cómo venimos</p><p class="aqui">La idea</p><p>Mes a mes</p><p>Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube">Esa es la campaña: una sola frase<br>que dice el problema y la solución</h2>
+<div class="porque">
+<div class="razon sube d1"><p class="r1">“Lo que mata es la humedad”</p><p class="r2"><b>El problema.</b> Es el dicho de siempre. Se entiende al instante y ya lo tenemos todos en la cabeza.</p></div>
+<div class="razon fragment v-sube"><p class="r1">“En esta casa, no”</p><p class="r2"><b>La solución.</b> En una casa con Seklou, la humedad está controlada.</p></div>
+<div class="fragment v-sube" style="background:#0E2A47;border-radius:32px;padding:40px 48px;box-sizing:border-box"><p style="font-size:42px;line-height:1.3;font-weight:700;color:#FBFDFF">La repetimos en los videos, en la web y en Mercado Libre, así la gente la asocia siempre con Seklou.</p></div>
+</div>
+</section>
+<section id="s-meses" class="s paso" lang="es-AR" data-transition="fade">
+<img class="logo" src="img/ls_color.png" alt="Logo de Seklou">
+<div class="ruta"><p>Cómo venimos</p><p>La idea</p><p class="aqui">Mes a mes</p><p>Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube">Cada mes tiene una tarea,<br>y cada una prepara la siguiente</h2>
+<div class="meses">
+<div class="mes sube d2">
+<img class="foto" style="height:400px" src="img/n_ene_s.jpg" alt="Flor agachada junto a un pulóver húmedo, pensativa">
+<p class="cual" style="font-size:36px">Enero</p>
+<h3 style="font-size:42px">Mostramos el problema</h3>
+<p class="que" style="font-size:34px;line-height:1.3">La gente reconoce que tiene humedad en su casa.</p>
+</div>
+<div class="mes fragment v-sube">
+<img class="foto" style="height:400px" src="img/h_andy.jpg" alt="Andy con anteojos de sol">
+<p class="cual" style="font-size:36px">Febrero</p>
+<h3 style="font-size:42px">Respondemos las dudas</h3>
+<p class="que" style="font-size:34px;line-height:1.3">Cuánta agua saca, cuánta luz gasta y cuál conviene.</p>
+</div>
+<div class="mes fragment v-sube">
+<img class="foto" style="height:400px" src="img/n_mar_s.jpg" alt="Flor sonríe con un mate en la mano">
+<p class="cual" style="font-size:36px">Marzo</p>
+<h3 style="font-size:42px">Preparamos la casa</h3>
+<p class="que" style="font-size:34px;line-height:1.3">La resuelven antes de que llegue lo más húmedo del año.</p>
+</div>
+</div>
+</section>
+<section id="s-enero" class="s paso conmes" lang="es-AR" data-transition="fade" style="gap:28px">
+<img class="logo" src="img/ls_color.png" alt="Logo de Seklou">
+<div class="panelmes izq"><img src="img/n_ene_s.jpg" alt="Flor pensativa con un pulóver húmedo en la mano" style="width:600px;height:557px;object-fit:cover"><p class="m1">Enero</p><p class="m2">Queremos que la gente piense:</p><p class="m3">“Esto también pasa en mi casa”</p></div>
+<div class="ruta"><p>Cómo venimos</p><p>La idea</p><p class="aqui">Mes a mes</p><p>Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube" style="font-size:60px">Mostramos el problema</h2>
+<p class="sube" style="font-size:32px">Las 21 piezas ya están en producción. Esto hace cada grupo:</p>
+<div class="lista">
+<div class="item sube d1" style="padding:23px 0"><p class="i1" style="font-size:34px">Muestran que la humedad está</p><p class="i2" style="font-size:30px">El agua que no ves, No es el calor es la humedad, Condensación</p></div>
+<div class="item sube d2" style="padding:23px 0"><p class="i1" style="font-size:34px">Ayudan a reconocerla</p><p class="i2" style="font-size:30px">Confesionario 2, Las cosas de playa, Reacción al TikTok, Mi casa es chica, Test</p></div>
+<div class="item sube d3" style="padding:23px 0"><p class="i1" style="font-size:34px">Prueban lo que no alcanza</p><p class="i2" style="font-size:30px">Chat de WhatsApp, Abro la ventana, La cuenta oculta, Discusión con la mamá, Entrevista en la calle, Modo DRY</p></div>
+<div class="item sube d4" style="padding:23px 0"><p class="i1" style="font-size:34px">Muestran a Seklou en el día a día</p><p class="i2" style="font-size:30px">Mi mañana en ASMR, La siesta, Veraneo en casa, La factura, Seklou fuera de casa</p></div>
+<div class="item sube d5" style="padding:23px 0"><p class="i1" style="font-size:34px">Invitan a recomendar</p><p class="i2" style="font-size:30px">Gastos extras, ¿A quién se lo recomendarías?</p></div>
+</div>
+</section>
+<section id="s-febrero" class="s paso conmes" lang="es-AR" data-transition="fade">
+<img class="logo" src="img/ls_color.png" alt="Logo de Seklou">
+<div class="panelmes izq"><img src="img/n_feb_s.jpg" alt="Andy se acomoda los anteojos de sol" style="width:600px;height:557px;object-fit:cover"><p class="m1">Febrero</p><p class="m2">Queremos que la gente piense:</p><p class="m3">“Ahora sí entiendo cómo funciona”</p></div>
+<div class="ruta"><p>Cómo venimos</p><p>La idea</p><p class="aqui">Mes a mes</p><p>Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube" style="font-size:60px">Respondemos las tres dudas<br>que frenan la compra</h2>
+<div class="lista">
+<div class="item sube d1" style="padding:32px 0"><p class="i1" style="font-size:42px">“¿De verdad saca agua?”</p><p class="i2"><b>Un día en la vida de una gota:</b> la seguimos por toda la casa hasta que termina en el tanque.<br><b>Los trucos caseros, una semana:</b> sal, arroz y Seklou, a ver cuál junta más.</p></div>
+<div class="item fragment v-sube" style="padding:32px 0"><p class="i1" style="font-size:42px">“¿Gasta mucha luz?”</p><p class="i2"><b>El inspector de la luz:</b> él desenchufa todo por miedo a la factura.<br><b>Lo mido yo:</b> Martina lo mide en su casa con un medidor.</p></div>
+<div class="item fragment v-sube" style="padding:32px 0"><p class="i1" style="font-size:42px">“¿Cuál me sirve?”</p><p class="i2"><b>Qué modelo según tu m²:</b> un carrusel con los 4 modelos, ambiente por ambiente.</p></div>
+</div>
+</section>
+<section id="s-marzo" class="s paso conmes" lang="es-AR" data-transition="fade">
+<img class="logo" src="img/ls_color.png" alt="Logo de Seklou">
+<div class="panelmes izq"><img src="img/n_mar_s.jpg" alt="Flor sonríe con un mate en la mano" style="width:600px;height:557px;object-fit:cover"><p class="m1">Marzo</p><p class="m2">Queremos que la gente piense:</p><p class="m3">“Mejor lo resuelvo ahora”</p></div>
+<div class="ruta"><p>Cómo venimos</p><p>La idea</p><p class="aqui">Mes a mes</p><p>Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube" style="font-size:60px">Preparamos la casa antes<br>de la época más húmeda</h2>
+<div class="sube d1" style="background:#E1EEF8;border-radius:28px;padding:26px 36px;display:grid;grid-template-columns:minmax(0,1fr) 190px 190px 190px;gap:20px;align-items:center;box-sizing:border-box"><p style="font-size:31px;line-height:1.3;font-weight:500">En Buenos Aires la humedad sube de enero a junio</p><div><p style="font-size:58px;line-height:1.05;font-weight:700;color:#0F6DB4">64 %</p><p style="font-size:27px">en enero</p></div><div><p style="font-size:58px;line-height:1.05;font-weight:700;color:#0F6DB4">72 %</p><p style="font-size:27px">en marzo</p></div><div><p style="font-size:58px;line-height:1.05;font-weight:700;color:#0F6DB4">79 %</p><p style="font-size:27px">en junio</p></div></div>
+<div class="lista">
+<div class="item sube d2"><p class="i1">Guardar bien el verano</p><p class="i2"><b>Guardo el verano:</b> cómo guarda Martina la ropa para que no tenga olor en abril.</p></div>
+<div class="item fragment v-sube"><p class="i1">Elegir el equipo</p><p class="i2"><b>El tribunal:</b> ¿uno grande o dos chicos? La familia lo debate con juez y todo.</p></div>
+<div class="item fragment v-sube"><p class="i1">Verlo funcionar</p><p class="i2"><b>La apuesta:</b> la familia apuesta cuánta agua va a juntar el equipo en una noche.</p></div>
+</div>
+</section>
+<section id="s-afiliados" class="s paso conmes" lang="es-AR" data-transition="fade">
+<img class="logo" src="img/ls_color.png" alt="Logo de Seklou">
+<div class="panelmes izq" style="background:#FFC21A"><p style="position:absolute;left:60px;top:70px;width:490px;font-size:76px;line-height:1.04;font-weight:700;color:#0E2A47">Recomendá Seklou y ganá</p><img src="img/flor_afil.webp" alt="Flor comparte su link desde el celular" style="position:absolute;left:0;top:343px;width:600px;height:737px;object-fit:cover"></div>
+<div class="ruta"><p>Cómo venimos</p><p>La idea</p><p class="aqui">Mes a mes</p><p>Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube" style="font-size:60px">Los afiliados llevan la campaña<br>a su propia gente</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px">
+<div class="tarjeta sube d1" style="padding:32px 30px"><p style="font-size:72px;line-height:1;font-weight:700;color:#0F6DB4">1</p><p style="margin-top:18px;font-size:34px;line-height:1.25;font-weight:700">Te anotás en la web</p></div>
+<div class="tarjeta sube d2" style="padding:32px 30px"><p style="font-size:72px;line-height:1;font-weight:700;color:#0F6DB4">2</p><p style="margin-top:18px;font-size:34px;line-height:1.25;font-weight:700">Compartís tu link</p></div>
+<div class="tarjeta sube d3" style="padding:32px 30px;background:#0E2A47"><p style="font-size:72px;line-height:1;font-weight:700;color:#FFC21A">3 %</p><p style="margin-top:18px;font-size:34px;line-height:1.25;font-weight:700;color:#FBFDFF">Cobrás de cada venta</p></div>
+</div>
+<p class="sube d4" style="font-size:30px;line-height:1.35;color:#47607A">Además, 2 % de lo que venda la gente que sumás. El link queda activo 90 días.</p>
+<div class="fragment v-sube" style="background:#E1EEF8;border-radius:28px;padding:30px 38px;box-sizing:border-box">
+<h3 style="font-size:36px">Cada mes: 2 videos, 1 carrusel y 1 historia por semana</h3>
+<p style="margin-top:14px;font-size:29px;line-height:1.35"><b>Febrero:</b> Lo recomendé sin darme cuenta, ¿Qué es eso?, El programa paso a paso.</p>
+<p style="margin-top:8px;font-size:29px;line-height:1.35"><b>Marzo:</b> Me sumé al programa, Gastos extras parte 2, Preguntas frecuentes.</p>
+</div>
+</section>
+<section id="s-canales" class="s paso" lang="es-AR" data-transition="fade">
+<img class="logo" src="img/ls_color.png" alt="Logo de Seklou">
+<div class="ruta"><p>Cómo venimos</p><p>La idea</p><p>Mes a mes</p><p class="aqui">Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube">La persona ve el video y, cuando entra<br>a comprar, encuentra la misma frase</h2>
+<div class="camino">
+<div class="tramo sube d1">
+<img src="img/v_pareja.jpg" alt="Andy y Flor miran el celular en el sillón" style="width:536px;height:300px;object-fit:cover;border-radius:28px">
+<p class="c1">1. Ve el video</p>
+<p class="c2">En Instagram y TikTok, con la familia y Martina.</p>
+</div>
+<div class="tramo fragment v-sube">
+<div style="position:relative;width:536px;height:300px;box-sizing:border-box"><img src="img/s_living.jpg" alt="Boceto de banner con un living y un equipo Seklou" style="width:536px;height:300px;object-fit:cover;border-radius:28px"><p style="position:absolute;left:24px;top:24px;width:290px;font-size:32px;line-height:1.1;font-weight:700;color:#FBFDFF">Lo que mata es<br>la humedad. En<br>esta casa, no.</p><p style="position:absolute;left:400px;top:244px;width:112px;font-size:24px;line-height:1.2;font-weight:700;text-align:center;border-radius:20px;padding:5px 0;background:#FBFDFF;color:#17181D">Boceto</p></div>
+<p class="c1">2. Entra y reconoce la frase</p>
+<p class="c2">Un banner nuevo por mes en la web y en la tienda de Mercado Libre.</p>
+</div>
+<div class="tramo fragment v-sube">
+<div style="width:536px;height:300px;box-sizing:border-box;background:#FBFDFF;border:2px solid #C6DCED;border-radius:28px;padding:34px 26px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px"><div><img src="img/ol08.jpg" alt="OL08" style="width:108px;height:170px;object-fit:contain"><p style="font-size:26px;font-weight:700;text-align:center">OL08</p></div><div><img src="img/ol12.jpg" alt="OL12" style="width:108px;height:170px;object-fit:contain"><p style="font-size:26px;font-weight:700;text-align:center">OL12</p></div><div><img src="img/ol20.jpg" alt="OL20" style="width:108px;height:170px;object-fit:contain"><p style="font-size:26px;font-weight:700;text-align:center">OL20</p></div><div><img src="img/ol40.jpg" alt="OL40" style="width:108px;height:170px;object-fit:contain"><p style="font-size:26px;font-weight:700;text-align:center">OL40</p></div></div>
+<p class="c1">3. Elige y compra</p>
+<p class="c2">Con la calculadora de la web o comparando los modelos en Mercado Libre.</p>
+</div>
+</div>
+<p class="fragment v-sube" style="font-size:34px;line-height:1.4;background:#E1EEF8;border-radius:28px;padding:28px 40px"><b>Febrero:</b> banner de la campaña y cuánto consume cada modelo. <b>Marzo:</b> banner de otoño, los 4 modelos comparados y todo listo para Hot Sale.</p>
+</section>
+<section id="s-metas" class="s paso" lang="es-AR" data-transition="push" data-transition-style="uncover 900ms">
+<img class="logo" src="img/ls_color.png" alt="Logo de Seklou">
+<div class="ruta"><p>Cómo venimos</p><p>La idea</p><p>Mes a mes</p><p>Dónde se ve</p><p class="aqui">Qué esperamos</p></div>
+<h2 class="sube">Qué esperamos lograr con Seklou<br>para fines de marzo</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px">
+<div class="tarjeta sube d1" style="padding:40px 48px">
+<h3>Que cada video se vea más</h3>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);gap:28px;align-items:center;margin-top:26px"><p style="font-size:100px;line-height:1;font-weight:700;color:#47607A">507</p><svg class="forma " style="width:110px;height:60px;;fill:#00B0F1" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 H56 V0 L100 50 L56 100 V74 H0 Z"/></svg><p class="num n" style="font-size:132px">800</p></div>
+<p style="margin-top:14px;font-size:34px">vistas por video</p>
+</div>
+<div class="tarjeta sube d2" style="padding:40px 48px">
+<h3>Que la gente lo comparta más</h3>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);gap:28px;align-items:center;margin-top:26px"><p style="font-size:100px;line-height:1;font-weight:700;color:#47607A">5</p><svg class="forma " style="width:110px;height:60px;;fill:#00B0F1" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 H56 V0 L100 50 L56 100 V74 H0 Z"/></svg><p class="num n" style="font-size:132px">30</p></div>
+<p style="margin-top:14px;font-size:34px">compartidos por video</p>
+</div>
+</div>
+<div class="fragment v-sube" style="background:#0E2A47;border-radius:32px;padding:40px 48px;box-sizing:border-box">
+<h3 style="color:#FBFDFF">Para saber si además vende, nos alcanza con tres datos por mes, sin montos</h3>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:24px">
+<p style="font-size:36px;line-height:1.3;color:#9FD8F5">Si las ventas subieron o bajaron</p>
+<p style="font-size:36px;line-height:1.3;color:#9FD8F5">Qué modelo se vendió más</p>
+<p style="font-size:36px;line-height:1.3;color:#9FD8F5">Cuántas consultas y afiliados nuevos hubo</p>
+</div>
+</div>
+</section>
+<section id="t-apertura" lang="es-AR" style="background:#00ADEF;color:#17181D;justify-content:center;gap:52px;font-family:Montserrat, Arial, sans-serif" data-transition="push">
+<svg class="forma baja d1" style="position:absolute;left:940px;top:-40px;width:900px;height:1160px;;fill:#1450C8" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M55 0 L10 55 L45 55 L30 100 L90 38 L54 38 L78 0 Z"/></svg>
+<img class="sube d2" src="img/pareja.webp" alt="Andy y Flor, la pareja que entrena en TecnoTips" style="position:absolute;left:1040px;top:45px;width:760px;height:1035px;object-fit:cover">
+<img class="izq" src="img/lt_ink.png" alt="Logo de TecnoTips" style="width:640px;height:230px;object-fit:contain">
+<h2 class="sube d1" style="font-size:46px;font-weight:900;max-width:860px">Los mismos cinco pasos</h2>
+<ol style="font-size:38px;line-height:1.5;font-weight:700;padding-left:56px" class="sube d3">
+<li>Cómo venimos</li>
+<li>La idea de la campaña</li>
+<li>Qué sale cada mes</li>
+<li>Dónde se ve</li>
+<li>Qué esperamos lograr</li>
+</ol>
+</section>
+<section id="t-numeros" class="t paso" lang="es-AR" data-transition="push">
+<img class="logo" src="img/lt_color.png" alt="Logo de TecnoTips">
+<div class="ruta"><p class="aqui">Cómo venimos</p><p>La idea</p><p>Mes a mes</p><p>Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube">En 2026, los videos de TecnoTips<br>en Instagram se vieron 77.956 veces</h2>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px">
+<div class="tarjeta sube d1" style="padding:56px 48px"><p class="num n" style="font-size:136px">106</p><p style="margin-top:28px;font-size:34px;line-height:1.3">videos publicados en el año</p></div>
+<div class="tarjeta sube d2" style="padding:56px 48px"><p class="num n" style="font-size:136px">735</p><p style="margin-top:28px;font-size:34px;line-height:1.3">vistas por video, en promedio</p></div>
+<div class="tarjeta sube d3" style="padding:56px 48px"><p class="num n" style="font-size:136px">506</p><p style="margin-top:28px;font-size:34px;line-height:1.3">veces alguien guardó uno para después</p></div>
+</div>
+<p class="fragment v-sube" style="font-size:36px;line-height:1.35;font-weight:700;background:#D5EEF9;border-radius:28px;padding:32px 44px">La gente guarda los videos para entrenar después. Eso nos dice que le sirven.</p>
+<p class="chica" style="font-size:25px">Datos de Metricool, del 1/1 al 22/12/2026. No incluye historias ni publicidad.</p>
+</section>
+<section id="t-box" class="t paso" lang="es-AR" data-transition="push">
+<div class="ruta"><p class="aqui">Cómo venimos</p><p>La idea</p><p>Mes a mes</p><p>Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube" style="max-width:960px">Lo que mejor funcionó<br>fue el boxeo</h2>
+<video class="der d1" poster="img/box_still.jpg" src="img/box.mp4" aria-label="Reel de box en pareja: Flor le pega a la Cobra Bag al lado del sillón mientras Andy toma mate" muted loop playsinline preload="metadata" style="position:absolute;left:1098px;top:150px;width:710px;height:749px;object-fit:cover;border-radius:36px"></video>
+<div style="width:930px;display:flex;flex-direction:column;gap:34px">
+<div class="sube d1">
+<p style="font-size:32px;font-weight:700">Un video promedio</p>
+<div style="display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;align-items:center;margin-top:12px"><div class="crece d2" style="width:184px;height:84px;background:#A9CFE3;border-radius:14px"></div><p style="font-size:46px;line-height:1;font-weight:900;color:#525C67">735 vistas</p></div>
+</div>
+<div class="sube d3">
+<p style="font-size:32px;font-weight:700">Un video de boxeo</p>
+<div style="display:grid;grid-template-columns:544px minmax(0,1fr);gap:24px;align-items:center;margin-top:12px"><div class="crece d4" style="width:538px;height:84px;background:#1450C8;border-radius:14px"></div><p style="font-size:46px;line-height:1;font-weight:900;color:#1450C8">2.150 vistas</p></div>
+</div>
+</div>
+<p class="sube d5" style="width:930px;font-size:32px;line-height:1.4">El más visto del año fue una clase de técnica con la Cobra Bag: 3.607 vistas y 72 guardados.</p>
+<p class="fragment v-sube" style="width:930px;box-sizing:border-box;font-size:36px;line-height:1.3;font-weight:900;color:#FBFDFF;background:#17181D;border-radius:28px;padding:32px 40px">Por eso la campaña se cuenta como una pelea.</p>
+</section>
+<section id="t-vs" lang="es-AR" style="background:#1450C8;color:#FBFDFF;padding:0;font-family:Montserrat, Arial, sans-serif" data-transition="magic">
+<svg class="forma izq" style="position:absolute;left:0;top:0;width:1080px;height:1080px;;fill:#00ADEF" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 L100 0 L82 100 L0 100 Z"/></svg>
+<p class="izq d2" style="position:absolute;left:590px;top:56px;width:460px;font-family:'Bebas Neue', Arial, sans-serif;font-size:300px;line-height:.9;color:#17181D;font-weight:400">VOS</p>
+<p class="der d3" style="position:absolute;left:1130px;top:56px;width:720px;font-family:'Bebas Neue', Arial, sans-serif;font-size:230px;line-height:.9;color:#FBFDFF;font-weight:400;text-align:right">EL SILLÓN</p>
+<img class="gancho d2" src="img/martina_izq.webp" alt="Martina con guantes de boxeo junto a la Cobra Bag" style="position:absolute;left:0;top:100px;width:533px;height:800px;object-fit:cover">
+<img id="sillon" class="golpe d4" src="img/sillon.svg" alt="Dibujo de un sillón rojo con guantes de boxeo y cara de desafío" style="position:absolute;left:1020px;top:300px;width:820px;height:623px;object-fit:contain">
+<svg class="forma salta d6" style="position:absolute;left:810px;top:350px;width:230px;height:230px;;fill:#17181D" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="50" ry="50"/></svg>
+<p class="salta d6" style="position:absolute;left:810px;top:392px;width:230px;font-family:'Bebas Neue', Arial, sans-serif;font-size:140px;line-height:1.1;color:#FBFDFF;font-weight:400;text-align:center">VS</p>
+<div class="sube d7" style="position:absolute;left:0;top:900px;width:1920px;height:180px;box-sizing:border-box;background:#FBFDFF;padding:52px 112px"><h2 style="font-size:60px;line-height:1.2;font-weight:900;color:#17181D;max-width:1696px;text-align:center">Este verano, en tu casa, a tres rounds</h2></div>
+</section>
+<section id="t-ganale" lang="es-AR" style="background:#00ADEF;color:#17181D;justify-content:center;gap:52px;font-family:Montserrat, Arial, sans-serif" data-transition="push">
+<svg class="forma " style="position:absolute;left:1090px;top:-60px;width:860px;height:1200px;;fill:#FBFDFF" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M55 0 L10 55 L45 55 L30 100 L90 38 L54 38 L78 0 Z"/></svg>
+<img class="golpe d1" src="img/martina_der.webp" alt="Martina con guantes de boxeo junto a la Cobra Bag" style="position:absolute;left:1253px;top:80px;width:667px;height:1000px;object-fit:cover">
+<img id="sillon" src="img/sillon.svg" alt="El sillón, volteado y fuera de juego" style="position:absolute;left:890px;top:690px;width:440px;height:335px;object-fit:contain;transform:rotate(168deg)">
+<h2 class="salta d2" style="font-size:176px;line-height:.98;font-weight:900;max-width:1100px">Ganale<br>al sillón</h2>
+<p class="fragment v-sube" style="font-size:40px;line-height:1.35;font-weight:700;width:740px">El rival no es otra marca.<br>Es quedarse tirado.</p>
+</section>
+<section id="t-porque" class="t paso" lang="es-AR" data-transition="push">
+<img class="logo" src="img/lt_color.png" alt="Logo de TecnoTips">
+<div class="ruta"><p>Cómo venimos</p><p class="aqui">La idea</p><p>Mes a mes</p><p>Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube">Esa es la campaña: el rival<br>es el sillón y se le gana en casa</h2>
+<div class="porque" style="gap:34px">
+<div class="razon sube d1" style="padding:56px 48px"><p class="r1">“El sillón”</p><p class="r2"><b>El problema.</b> Después de un día largo, gana quedarse tirado. A todos nos pasa.</p></div>
+<div class="razon fragment v-sube" style="padding:56px 48px"><p class="r1">“Ganale”</p><p class="r2"><b>La solución.</b> Con un equipo en casa y unos minutos, ya arrancaste.</p></div>
+<div class="fragment v-sube" style="background:#17181D;border-radius:32px;padding:50px 48px;box-sizing:border-box"><p style="font-size:40px;line-height:1.35;font-weight:900;color:#FBFDFF">Como en toda pelea hay rounds: enero, febrero y marzo son los tres.</p></div>
+</div>
+</section>
+<section id="t-meses" class="t paso" lang="es-AR" data-transition="push">
+<img class="logo" src="img/lt_color.png" alt="Logo de TecnoTips">
+<div class="ruta"><p>Cómo venimos</p><p>La idea</p><p class="aqui">Mes a mes</p><p>Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube">Cada round tiene una tarea,<br>y cada una prepara la siguiente</h2>
+<div class="meses">
+<div class="mes sube d2">
+<img class="foto" style="height:400px" src="img/h_sillon.jpg" alt="Flor en el sillón con el celular">
+<p class="cual" style="font-size:32px">Round 1, enero</p>
+<h3 style="font-size:42px">Que arranquen</h3>
+<p class="que" style="line-height:1.35">Sin excusas y con lo que tienen en casa.</p>
+</div>
+<div class="mes fragment v-sube">
+<img class="foto" style="height:400px" src="img/v_matp.jpg" alt="Andy y Flor sentados en una colchoneta después de entrenar">
+<p class="cual" style="font-size:32px">Round 2, febrero</p>
+<h3 style="font-size:42px">Que sumen a alguien</h3>
+<p class="que" style="line-height:1.35">De a dos cuesta menos y se disfruta más.</p>
+</div>
+<div class="mes fragment v-sube">
+<img class="foto" style="height:400px" src="img/v_pesa.jpg" alt="Andy y Flor listos para entrenar">
+<p class="cual" style="font-size:32px">Round 3, marzo</p>
+<h3 style="font-size:42px">Que no abandonen</h3>
+<p class="que" style="line-height:1.35">Vuelve la rutina y hay menos tiempo.</p>
+</div>
+</div>
+</section>
+<section id="t-enero" class="t paso conmes" lang="es-AR" data-transition="push" style="gap:28px">
+<img class="logo" src="img/lt_color.png" alt="Logo de TecnoTips">
+<div class="panelmes izq"><img src="img/n_ene_t.jpg" alt="Flor en el sillón con el celular en la mano" style="width:600px;height:557px;object-fit:cover"><p class="m1">Enero</p><p class="m2">Queremos que la gente piense:</p><p class="m3">“Arranco hoy, con lo que tengo”</p></div>
+<div class="ruta"><p>Cómo venimos</p><p>La idea</p><p class="aqui">Mes a mes</p><p>Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube">Round 1: que arranquen</h2>
+<p class="sube" style="font-size:29px">Las 21 piezas ya están en producción. Esto hace cada grupo:</p>
+<div class="lista">
+<div class="item sube d1" style="padding:20px 0"><p class="i1" style="font-size:30px">Dan ganas de empezar</p><p class="i2" style="font-size:27px">Yo entreno para poder, Por qué entreno en casa, Arranco el lunes vs. hoy, Padres cansados</p></div>
+<div class="item sube d2" style="padding:20px 0"><p class="i1" style="font-size:30px">Sacan las excusas</p><p class="i2" style="font-size:27px">Entrenar con 35°, Antes de que pegue el sol, Vacaciones sin cortar la racha, Press sin banco</p></div>
+<div class="item sube d3" style="padding:20px 0"><p class="i1" style="font-size:30px">Ayudan a elegir qué comprar</p><p class="i2" style="font-size:27px">¿Qué liga uso?, Ligas o mancuernas, Un kit cuerpo completo, Valija de mancuernas, Lo que todo entrenador necesita, Armá tu gym en casa</p></div>
+<div class="item sube d4" style="padding:20px 0"><p class="i1" style="font-size:30px">Enseñan a usarlo</p><p class="i2" style="font-size:27px">Pesa rusa en el parque, Pelota de pilates, Tobilleras en el pasto, 7 días de pilates, Pilates: por qué empezar, Mini rutina</p></div>
+<div class="item sube d5" style="padding:20px 0"><p class="i1" style="font-size:30px">Anticipa febrero</p><p class="i2" style="font-size:27px">Box en pareja</p></div>
+</div>
+</section>
+<section id="t-febrero" class="t paso conmes" lang="es-AR" data-transition="push">
+<img class="logo" src="img/lt_color.png" alt="Logo de TecnoTips">
+<div class="panelmes izq"><img src="img/n_feb_t.jpg" alt="Andy y Flor sonríen después de entrenar juntos" style="width:600px;height:557px;object-fit:cover"><p class="m1">Febrero</p><p class="m2">Queremos que la gente piense:</p><p class="m3">“¿Y si lo hacemos juntos?”</p></div>
+<div class="ruta"><p>Cómo venimos</p><p>La idea</p><p class="aqui">Mes a mes</p><p>Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube">Round 2: que sumen a alguien</h2>
+<div class="lista">
+<div class="item sube d1" style="padding:32px 0"><p class="i1" style="font-size:36px">Boxeo de a dos</p><p class="i2"><b>Box en pareja, versión 2:</b> “Encontramos la solución a nuestros problemas”.<br><b>Descargamos el calor:</b> estrenan la bolsa de boxeo de agua.</p></div>
+<div class="item fragment v-sube" style="padding:32px 0"><p class="i1" style="font-size:36px">Rutinas en pareja</p><p class="i2"><b>15 minutos de a dos:</b> ejercicios que se hacen juntos, pasándose la pelota.<br><b>20 minutos con la valija:</b> cada uno arma su peso y hacen el mismo circuito.</p></div>
+<div class="item fragment v-sube" style="padding:32px 0"><p class="i1" style="font-size:36px">Cama y corrector</p><p class="i2"><b>La cama de pilates y el corrector de postura</b> en uso real: cómo se usan y cómo les va en una semana.</p></div>
+</div>
+<p class="fragment v-sube" style="font-size:31px;line-height:1.35;font-weight:700;background:#17181D;color:#FBFDFF;border-radius:28px;padding:28px 36px">Y sumamos los productos nuevos que entran en diciembre. Los creadores los necesitan antes del 11 de enero.</p>
+</section>
+<section id="t-marzo" class="t paso conmes" lang="es-AR" data-transition="push">
+<img class="logo" src="img/lt_color.png" alt="Logo de TecnoTips">
+<div class="panelmes izq"><img src="img/n_mar_t.jpg" alt="Flor con una colchoneta rosa de TecnoTips" style="width:600px;height:557px;object-fit:cover"><p class="m1">Marzo</p><p class="m2">Queremos que la gente piense:</p><p class="m3">“Con 15 minutos alcanza”</p></div>
+<div class="ruta"><p>Cómo venimos</p><p>La idea</p><p class="aqui">Mes a mes</p><p>Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube">Round 3: que no abandonen</h2>
+<div class="lista">
+<div class="item sube d1" style="padding:40px 0"><p class="i1" style="font-size:36px">Rutinas cortas</p><p class="i2" style="font-size:30px"><b>20 minutos antes de trabajar:</b> Martina, en el living, un día de semana.<br><b>Mientras el nene hace la tarea:</b> 15 minutos en la mesa del comedor.</p></div>
+<div class="item fragment v-sube" style="padding:40px 0"><p class="i1" style="font-size:36px">Boxeo para descargar</p><p class="i2" style="font-size:30px"><b>Lunes de vuelta al trabajo:</b> llegan cansados y descargan con la Cobra Bag.</p></div>
+<div class="item fragment v-sube" style="padding:40px 0"><p class="i1" style="font-size:36px">Lo que cambió</p><p class="i2" style="font-size:30px"><b>El corrector, un mes después:</b> cómo lo suman a su rutina en casa.<br><b>Él pide pilates:</b> ahora es él quien lo propone.</p></div>
+</div>
+</section>
+<section id="t-encuesta" class="t paso" lang="es-AR" data-transition="push" style="padding-left:680px">
+<img class="logo" src="img/lt_color.png" alt="Logo de TecnoTips">
+<div class="izq d1" style="position:absolute;left:110px;top:90px;width:480px;height:900px;box-sizing:border-box;background:#00ADEF;border:14px solid #17181D;border-radius:60px">
+<p style="position:absolute;left:30px;top:54px;width:392px;font-family:'Bebas Neue', Arial, sans-serif;font-size:92px;line-height:.94;font-weight:400;text-align:center;color:#17181D">¿Quién ganó esta semana?</p>
+<img src="img/sillon.svg" alt="El sillón con guantes de boxeo" style="position:absolute;left:46px;top:356px;width:360px;height:274px;object-fit:contain">
+<p style="position:absolute;left:36px;top:648px;width:380px;font-size:40px;line-height:1.2;font-weight:900;background:#1450C8;color:#FBFDFF;border-radius:28px;padding:22px 0;text-align:center">Yo</p>
+<p style="position:absolute;left:36px;top:752px;width:380px;font-size:40px;line-height:1.2;font-weight:900;background:#FBFDFF;color:#17181D;border-radius:28px;padding:22px 0;text-align:center">El sillón</p>
+</div>
+<div class="ruta"><p>Cómo venimos</p><p>La idea</p><p class="aqui">Mes a mes</p><p>Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube">Y todos los domingos,<br>una pregunta en historias</h2>
+<p class="sube d1" style="font-size:34px;line-height:1.35">Desde febrero. La gente contesta con un toque y el lunes mostramos quién ganó.</p>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px">
+<div class="salta d1" style="background:#1450C8;border-radius:24px;padding:28px 0"><p style="font-size:28px;line-height:1.2;font-weight:700;text-align:center;color:#FBFDFF">Semana 1</p><p style="font-size:46px;line-height:1.2;font-weight:900;text-align:center;color:#FBFDFF">Vos</p><p style="font-size:34px;line-height:1.2;font-weight:700;text-align:center;color:#FBFDFF">68 %</p></div>
+<div class="salta d2" style="background:#1450C8;border-radius:24px;padding:28px 0"><p style="font-size:28px;line-height:1.2;font-weight:700;text-align:center;color:#FBFDFF">Semana 2</p><p style="font-size:46px;line-height:1.2;font-weight:900;text-align:center;color:#FBFDFF">Vos</p><p style="font-size:34px;line-height:1.2;font-weight:700;text-align:center;color:#FBFDFF">57 %</p></div>
+<div class="salta d3" style="background:#F2614B;border-radius:24px;padding:28px 0"><p style="font-size:28px;line-height:1.2;font-weight:700;text-align:center;color:#17181D">Semana 3</p><p style="font-size:46px;line-height:1.2;font-weight:900;text-align:center;color:#17181D">Sillón</p><p style="font-size:34px;line-height:1.2;font-weight:700;text-align:center;color:#17181D">54 %</p></div>
+<div class="salta d4" style="background:#1450C8;border-radius:24px;padding:28px 0"><p style="font-size:28px;line-height:1.2;font-weight:700;text-align:center;color:#FBFDFF">Semana 4</p><p style="font-size:46px;line-height:1.2;font-weight:900;text-align:center;color:#FBFDFF">Vos</p><p style="font-size:34px;line-height:1.2;font-weight:700;text-align:center;color:#FBFDFF">71 %</p></div>
+</div>
+<div class="fragment v-salta" style="background:#17181D;border-radius:32px;padding:34px 44px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:32px;align-items:center;box-sizing:border-box"><p style="font-size:40px;line-height:1.2;font-weight:900;color:#FBFDFF">Así terminó febrero</p><p style="font-family:'Bebas Neue', Arial, sans-serif;font-size:130px;line-height:1;font-weight:400;color:#00ADEF;text-align:right">3 a 1</p></div>
+<p class="chica">Ejemplo de un mes. El porcentaje lo da la misma encuesta de Instagram.</p>
+</section>
+<section id="t-canales" class="t paso" lang="es-AR" data-transition="push">
+<img class="logo" src="img/lt_color.png" alt="Logo de TecnoTips">
+<div class="ruta"><p>Cómo venimos</p><p>La idea</p><p>Mes a mes</p><p class="aqui">Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube">La persona ve el video y termina<br>en la tienda de Mercado Libre</h2>
+<div class="camino">
+<div class="tramo sube d1">
+<img src="img/v_box.jpg" alt="Flor le pega a la Cobra Bag mientras Andy se ceba un mate" style="width:536px;height:300px;object-fit:cover;border-radius:28px">
+<p class="c1">1. Ve el video</p>
+<p class="c2">En Instagram, con Andy, Flor y Martina. TikTok lo vemos aparte.</p>
+</div>
+<div class="tramo fragment v-sube">
+<div style="position:relative;width:536px;height:300px;box-sizing:border-box;background:#00ADEF;border-radius:28px"><p style="position:absolute;left:34px;top:46px;width:260px;font-size:46px;line-height:1.05;font-weight:900;color:#17181D">Ganale<br>al sillón</p><p style="position:absolute;left:34px;top:196px;width:236px;font-size:24px;line-height:1.2;font-weight:900;background:#17181D;color:#FBFDFF;border-radius:30px;padding:12px 0;text-align:center">Ver productos</p><img src="img/sillon.svg" alt="El sillón con guantes de boxeo" style="position:absolute;left:276px;top:64px;width:240px;height:182px;object-fit:contain"><p style="position:absolute;left:400px;top:244px;width:112px;font-size:24px;line-height:1.2;font-weight:700;text-align:center;border-radius:20px;padding:5px 0;background:#FBFDFF;color:#17181D">Boceto</p></div>
+<p class="c1">2. Entra y reconoce la frase</p>
+<p class="c2">Un banner nuevo por mes arriba de todo en la tienda.</p>
+</div>
+<div class="tramo fragment v-sube">
+<div style="position:relative;width:536px;height:300px;box-sizing:border-box;background:#FBFDFF;border:2px solid #CFE3EE;border-radius:28px"><img src="img/martina_izq.webp" alt="Martina junto a la Cobra Bag" style="position:absolute;left:0;top:14px;width:188px;height:282px;object-fit:cover;border-radius:0 0 0 26px"><p style="position:absolute;left:240px;top:78px;width:270px;font-size:42px;line-height:1.1;font-weight:900;color:#17181D">Cobra Bag</p><p style="position:absolute;left:240px;top:158px;width:220px;font-size:26px;line-height:1.2;font-weight:900;background:#1450C8;color:#FBFDFF;border-radius:30px;padding:13px 0;text-align:center">Comprar</p></div>
+<p class="c1">3. Elige y compra</p>
+<p class="c2">Encuentra primero el mismo producto que vio en el video.</p>
+</div>
+</div>
+<p class="fragment v-sube" style="font-size:29px;line-height:1.45;background:#D5EEF9;border-radius:28px;padding:26px 40px"><b>Qué va primero cada mes. Enero:</b> valija de mancuernas, la más vendida. <b>Febrero:</b> Cobra Bag, cama, corrector y los productos nuevos. <b>Marzo:</b> Cobra Bag y colchonetas, y todo listo para Hot Sale.</p>
+</section>
+<section id="t-tiktok" class="t paso" lang="es-AR" data-transition="push">
+<img class="logo" src="img/lt_color.png" alt="Logo de TecnoTips">
+<div class="ruta"><p>Cómo venimos</p><p>La idea</p><p>Mes a mes</p><p class="aqui">Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube">Hay un problema para resolver: TikTok<br>casi no muestra los videos de TecnoTips</h2>
+<div style="display:flex;flex-direction:column;gap:22px">
+<p class="sube d1" style="font-size:30px">Cada punto es un video. En azul, los que la gente llegó a ver. La línea roja es el 19 de enero de 2026.</p>
+<svg class="crece d2" width="1290" height="245" viewBox="0 0 1474 280" aria-label="Hasta el 19 de enero, 10 de 13 videos llegaron a unas 200 vistas. Desde entonces, 1 de 104 pasó de 11 vistas."><circle cx="24" cy="24" r="20" fill="#1450C8"/><circle cx="24" cy="80" r="20" fill="#1450C8"/><circle cx="24" cy="136" r="20" fill="#1450C8"/><circle cx="24" cy="192" r="20" fill="#1450C8"/><circle cx="24" cy="248" r="20" fill="#1450C8"/><circle cx="80" cy="24" r="20" fill="#1450C8"/><circle cx="80" cy="80" r="20" fill="#1450C8"/><circle cx="80" cy="136" r="20" fill="#1450C8"/><circle cx="80" cy="192" r="20" fill="#1450C8"/><circle cx="80" cy="248" r="20" fill="#1450C8"/><circle cx="136" cy="24" r="20" fill="#C3D3DD"/><circle cx="136" cy="80" r="20" fill="#C3D3DD"/><circle cx="136" cy="136" r="20" fill="#C3D3DD"/><circle cx="322" cy="24" r="20" fill="#C3D3DD"/><circle cx="322" cy="80" r="20" fill="#C3D3DD"/><circle cx="322" cy="136" r="20" fill="#C3D3DD"/><circle cx="322" cy="192" r="20" fill="#C3D3DD"/><circle cx="322" cy="248" r="20" fill="#C3D3DD"/><circle cx="378" cy="24" r="20" fill="#C3D3DD"/><circle cx="378" cy="80" r="20" fill="#C3D3DD"/><circle cx="378" cy="136" r="20" fill="#C3D3DD"/><circle cx="378" cy="192" r="20" fill="#C3D3DD"/><circle cx="378" cy="248" r="20" fill="#C3D3DD"/><circle cx="434" cy="24" r="20" fill="#C3D3DD"/><circle cx="434" cy="80" r="20" fill="#C3D3DD"/><circle cx="434" cy="136" r="20" fill="#C3D3DD"/><circle cx="434" cy="192" r="20" fill="#C3D3DD"/><circle cx="434" cy="248" r="20" fill="#C3D3DD"/><circle cx="490" cy="24" r="20" fill="#C3D3DD"/><circle cx="490" cy="80" r="20" fill="#C3D3DD"/><circle cx="490" cy="136" r="20" fill="#C3D3DD"/><circle cx="490" cy="192" r="20" fill="#C3D3DD"/><circle cx="490" cy="248" r="20" fill="#C3D3DD"/><circle cx="546" cy="24" r="20" fill="#C3D3DD"/><circle cx="546" cy="80" r="20" fill="#C3D3DD"/><circle cx="546" cy="136" r="20" fill="#C3D3DD"/><circle cx="546" cy="192" r="20" fill="#C3D3DD"/><circle cx="546" cy="248" r="20" fill="#C3D3DD"/><circle cx="602" cy="24" r="20" fill="#C3D3DD"/><circle cx="602" cy="80" r="20" fill="#C3D3DD"/><circle cx="602" cy="136" r="20" fill="#C3D3DD"/><circle cx="602" cy="192" r="20" fill="#C3D3DD"/><circle cx="602" cy="248" r="20" fill="#C3D3DD"/><circle cx="658" cy="24" r="20" fill="#C3D3DD"/><circle cx="658" cy="80" r="20" fill="#C3D3DD"/><circle cx="658" cy="136" r="20" fill="#C3D3DD"/><circle cx="658" cy="192" r="20" fill="#C3D3DD"/><circle cx="658" cy="248" r="20" fill="#C3D3DD"/><circle cx="714" cy="24" r="20" fill="#C3D3DD"/><circle cx="714" cy="80" r="20" fill="#C3D3DD"/><circle cx="714" cy="136" r="20" fill="#1450C8"/><circle cx="714" cy="192" r="20" fill="#C3D3DD"/><circle cx="714" cy="248" r="20" fill="#C3D3DD"/><circle cx="770" cy="24" r="20" fill="#C3D3DD"/><circle cx="770" cy="80" r="20" fill="#C3D3DD"/><circle cx="770" cy="136" r="20" fill="#C3D3DD"/><circle cx="770" cy="192" r="20" fill="#C3D3DD"/><circle cx="770" cy="248" r="20" fill="#C3D3DD"/><circle cx="826" cy="24" r="20" fill="#C3D3DD"/><circle cx="826" cy="80" r="20" fill="#C3D3DD"/><circle cx="826" cy="136" r="20" fill="#C3D3DD"/><circle cx="826" cy="192" r="20" fill="#C3D3DD"/><circle cx="826" cy="248" r="20" fill="#C3D3DD"/><circle cx="882" cy="24" r="20" fill="#C3D3DD"/><circle cx="882" cy="80" r="20" fill="#C3D3DD"/><circle cx="882" cy="136" r="20" fill="#C3D3DD"/><circle cx="882" cy="192" r="20" fill="#C3D3DD"/><circle cx="882" cy="248" r="20" fill="#C3D3DD"/><circle cx="938" cy="24" r="20" fill="#C3D3DD"/><circle cx="938" cy="80" r="20" fill="#C3D3DD"/><circle cx="938" cy="136" r="20" fill="#C3D3DD"/><circle cx="938" cy="192" r="20" fill="#C3D3DD"/><circle cx="938" cy="248" r="20" fill="#C3D3DD"/><circle cx="994" cy="24" r="20" fill="#C3D3DD"/><circle cx="994" cy="80" r="20" fill="#C3D3DD"/><circle cx="994" cy="136" r="20" fill="#C3D3DD"/><circle cx="994" cy="192" r="20" fill="#C3D3DD"/><circle cx="994" cy="248" r="20" fill="#C3D3DD"/><circle cx="1050" cy="24" r="20" fill="#C3D3DD"/><circle cx="1050" cy="80" r="20" fill="#C3D3DD"/><circle cx="1050" cy="136" r="20" fill="#C3D3DD"/><circle cx="1050" cy="192" r="20" fill="#C3D3DD"/><circle cx="1050" cy="248" r="20" fill="#C3D3DD"/><circle cx="1106" cy="24" r="20" fill="#C3D3DD"/><circle cx="1106" cy="80" r="20" fill="#C3D3DD"/><circle cx="1106" cy="136" r="20" fill="#C3D3DD"/><circle cx="1106" cy="192" r="20" fill="#C3D3DD"/><circle cx="1106" cy="248" r="20" fill="#C3D3DD"/><circle cx="1162" cy="24" r="20" fill="#C3D3DD"/><circle cx="1162" cy="80" r="20" fill="#C3D3DD"/><circle cx="1162" cy="136" r="20" fill="#C3D3DD"/><circle cx="1162" cy="192" r="20" fill="#C3D3DD"/><circle cx="1162" cy="248" r="20" fill="#C3D3DD"/><circle cx="1218" cy="24" r="20" fill="#C3D3DD"/><circle cx="1218" cy="80" r="20" fill="#C3D3DD"/><circle cx="1218" cy="136" r="20" fill="#C3D3DD"/><circle cx="1218" cy="192" r="20" fill="#C3D3DD"/><circle cx="1218" cy="248" r="20" fill="#C3D3DD"/><circle cx="1274" cy="24" r="20" fill="#C3D3DD"/><circle cx="1274" cy="80" r="20" fill="#C3D3DD"/><circle cx="1274" cy="136" r="20" fill="#C3D3DD"/><circle cx="1274" cy="192" r="20" fill="#C3D3DD"/><circle cx="1274" cy="248" r="20" fill="#C3D3DD"/><circle cx="1330" cy="24" r="20" fill="#C3D3DD"/><circle cx="1330" cy="80" r="20" fill="#C3D3DD"/><circle cx="1330" cy="136" r="20" fill="#C3D3DD"/><circle cx="1330" cy="192" r="20" fill="#C3D3DD"/><circle cx="1330" cy="248" r="20" fill="#C3D3DD"/><circle cx="1386" cy="24" r="20" fill="#C3D3DD"/><circle cx="1386" cy="80" r="20" fill="#C3D3DD"/><circle cx="1386" cy="136" r="20" fill="#C3D3DD"/><circle cx="1386" cy="192" r="20" fill="#C3D3DD"/><circle cx="1386" cy="248" r="20" fill="#C3D3DD"/><circle cx="1442" cy="24" r="20" fill="#C3D3DD"/><circle cx="1442" cy="80" r="20" fill="#C3D3DD"/><circle cx="1442" cy="136" r="20" fill="#C3D3DD"/><circle cx="1442" cy="192" r="20" fill="#C3D3DD"/><path d="M226 4 V268" stroke="#D93A25" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/></svg>
+<div style="display:grid;grid-template-columns:350px minmax(0,1fr);gap:40px">
+<div class="sube d4"><p style="font-size:52px;line-height:1.1;font-weight:900;color:#1450C8">10 de 13</p><p style="font-size:28px;line-height:1.3">llegaban a unas 200 vistas</p></div>
+<div class="sube d5"><p style="font-size:52px;line-height:1.1;font-weight:900;color:#D93A25">103 de 104</p><p style="font-size:28px;line-height:1.3">no pasaron de 11 vistas desde entonces</p></div>
+</div>
+</div>
+<div class="fragment v-sube" style="background:#17181D;border-radius:32px;padding:32px 48px;box-sizing:border-box"><h3 style="color:#00ADEF">¿Por qué pasa?</h3><p style="margin-top:12px;font-size:32px;line-height:1.35;color:#FBFDFF">Lo más probable es que TikTok haya tomado la cuenta por un robot, porque se subieron muchos videos juntos y casi no había comentarios. No avisa ni lo confirma.</p></div>
+</section>
+<section id="t-plan" class="t paso" lang="es-AR" data-transition="push">
+<img class="logo" src="img/lt_color.png" alt="Logo de TecnoTips">
+<div class="ruta"><p>Cómo venimos</p><p>La idea</p><p>Mes a mes</p><p class="aqui">Dónde se ve</p><p>Qué esperamos</p></div>
+<h2 class="sube">Cómo lo resolvemos</h2>
+<div class="porque" style="gap:24px">
+<div class="razon sube d1" style="grid-template-columns:110px 420px minmax(0,1fr);gap:36px;padding:34px 44px"><p style="font-size:96px;line-height:1;font-weight:900;color:#00ADEF">1</p><p style="font-size:38px;line-height:1.15;font-weight:900;color:#1450C8">Esta semana revisamos la cuenta</p><p style="font-size:30px;line-height:1.4">TikTok muestra ahí si hay una sanción. Si la hay, reclamamos.</p></div>
+<div class="razon fragment v-sube" style="grid-template-columns:110px 420px minmax(0,1fr);gap:36px;padding:34px 44px"><p style="font-size:96px;line-height:1;font-weight:900;color:#00ADEF">2</p><p style="font-size:38px;line-height:1.15;font-weight:900;color:#1450C8">Si no tiene arreglo, abrimos otra</p><p style="font-size:30px;line-height:1.4">La primera semana la usamos como una persona más: seguir, mirar y comentar, sin publicar.</p></div>
+<div class="razon fragment v-sube" style="grid-template-columns:110px 420px minmax(0,1fr);gap:36px;padding:34px 44px"><p style="font-size:96px;line-height:1;font-weight:900;color:#00ADEF">3</p><p style="font-size:38px;line-height:1.15;font-weight:900;color:#1450C8">Publicamos un video por día</p><p style="font-size:30px;line-height:1.4">Durante dos semanas, y empezando por los que mejor funcionaron en Instagram. Los 117 videos viejos no se suben de golpe.</p></div>
+<div class="fragment v-sube" style="background:#17181D;border-radius:32px;padding:36px 48px;box-sizing:border-box"><p style="font-size:36px;line-height:1.35;font-weight:900;color:#FBFDFF">Sabemos que funcionó si los primeros 5 videos pasan las 200 vistas.</p></div>
+</div>
+</section>
+<section id="t-metas" class="t paso" lang="es-AR" data-transition="fade">
+<img class="logo" src="img/lt_color.png" alt="Logo de TecnoTips">
+<div class="ruta"><p>Cómo venimos</p><p>La idea</p><p>Mes a mes</p><p>Dónde se ve</p><p class="aqui">Qué esperamos</p></div>
+<h2 class="sube">Qué esperamos lograr con TecnoTips<br>para fines de marzo</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px">
+<div class="tarjeta sube d1" style="padding:40px 48px">
+<h3>Que cada video se vea más</h3>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);gap:28px;align-items:center;margin-top:26px"><p style="font-size:92px;line-height:1;font-weight:900;color:#525C67">735</p><svg class="forma " style="width:110px;height:60px;;fill:#00ADEF" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 H56 V0 L100 50 L56 100 V74 H0 Z"/></svg><p class="num n" style="font-size:124px">850</p></div>
+<p style="margin-top:14px;font-size:31px">vistas por video</p>
+</div>
+<div class="tarjeta sube d2" style="padding:40px 48px">
+<h3>Que más gente lo guarde</h3>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);gap:28px;align-items:center;margin-top:26px"><p style="font-size:92px;line-height:1;font-weight:900;color:#525C67">5</p><svg class="forma " style="width:110px;height:60px;;fill:#00ADEF" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 26 H56 V0 L100 50 L56 100 V74 H0 Z"/></svg><p class="num n" style="font-size:124px">10</p></div>
+<p style="margin-top:14px;font-size:31px">guardados por video</p>
+</div>
+</div>
+<div class="fragment v-sube" style="background:#17181D;border-radius:32px;padding:40px 48px;box-sizing:border-box">
+<h3 style="color:#FBFDFF">Para saber si además vende, nos alcanza con tres datos por mes, sin montos</h3>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:24px">
+<p style="font-size:32px;line-height:1.3;color:#9FDCF6">Si las ventas subieron o bajaron</p>
+<p style="font-size:32px;line-height:1.3;color:#9FDCF6">Qué producto se vendió más</p>
+<p style="font-size:32px;line-height:1.3;color:#9FDCF6">Si la tienda tuvo más o menos visitas</p>
+</div>
+</div>
+</section>
+<section id="calendario" class="c" lang="es-AR" data-transition="fade" style="gap:44px">
+<h2 class="sube">Cómo llegamos al 1 de febrero</h2>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="sube d1" style="background:#EAF2F8;border-radius:28px;padding:0 48px;height:132px;box-sizing:border-box;display:grid;grid-template-columns:420px 520px minmax(0,1fr);gap:40px;align-items:center"><p style="font-size:44px;line-height:1.1;font-weight:700;color:#0F6DB4">4 al 8 de enero</p><p style="font-size:38px;line-height:1.15;font-weight:700;color:#0E2A47">Escribimos</p><p style="font-size:32px;line-height:1.3;color:#0E2A47">Los guiones y textos de febrero</p></div>
+<div class="sube d2" style="background:#FFC21A;border-radius:28px;padding:0 48px;height:132px;box-sizing:border-box;display:grid;grid-template-columns:420px 520px minmax(0,1fr);gap:40px;align-items:center"><p style="font-size:44px;line-height:1.1;font-weight:700;color:#0E2A47">11 y 12 de enero</p><p style="font-size:38px;line-height:1.15;font-weight:700;color:#0E2A47">Ustedes aprueban</p><p style="font-size:32px;line-height:1.3;color:#0E2A47">Es la fecha que más cuidamos: si se corre, se corre todo</p></div>
+<div class="sube d3" style="background:#EAF2F8;border-radius:28px;padding:0 48px;height:132px;box-sizing:border-box;display:grid;grid-template-columns:420px 520px minmax(0,1fr);gap:40px;align-items:center"><p style="font-size:44px;line-height:1.1;font-weight:700;color:#0F6DB4">13 al 26 de enero</p><p style="font-size:38px;line-height:1.15;font-weight:700;color:#0E2A47">Grabamos y editamos</p><p style="font-size:32px;line-height:1.3;color:#0E2A47">Videos, diseños y banners</p></div>
+<div class="sube d4" style="background:#EAF2F8;border-radius:28px;padding:0 48px;height:132px;box-sizing:border-box;display:grid;grid-template-columns:420px 520px minmax(0,1fr);gap:40px;align-items:center"><p style="font-size:44px;line-height:1.1;font-weight:700;color:#0F6DB4">27 y 28 de enero</p><p style="font-size:38px;line-height:1.15;font-weight:700;color:#0E2A47">Se los mostramos</p><p style="font-size:32px;line-height:1.3;color:#0E2A47">Nos juntamos a ver el mes terminado</p></div>
+<div class="sube d5" style="background:#0E2A47;border-radius:28px;padding:0 48px;height:132px;box-sizing:border-box;display:grid;grid-template-columns:420px 520px minmax(0,1fr);gap:40px;align-items:center"><p style="font-size:44px;line-height:1.1;font-weight:700;color:#00B0F1">1 de febrero</p><p style="font-size:38px;line-height:1.15;font-weight:700;color:#FBFDFF">Sale todo</p><p style="font-size:32px;line-height:1.3;color:#FBFDFF">Redes, web y Mercado Libre</p></div>
+</div>
+<p class="fragment v-sube" style="font-size:34px;line-height:1.35;font-weight:500;color:#47607A">Las próximas aprobaciones: 10 y 11 de febrero para marzo, y 9 y 10 de marzo para abril.</p>
+</section>
+<section id="cierre" class="c" lang="es-AR" style="gap:36px">
+<h2 class="sube">Qué definimos hoy</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px">
+<div class="sube d1" style="background:#0E2A47;border-radius:36px;padding:36px 50px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
+<h3 style="font-size:44px;color:#FFC21A">Para aprobar</h3>
+<div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:24px"><div style="width:40px;height:40px;box-sizing:border-box;border:5px solid #00B0F1;border-radius:10px"></div><p style="font-size:36px;line-height:1.28;color:#FBFDFF"><b>Seklou:</b> Lo que mata es la humedad. En esta casa, no.</p></div>
+<div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:24px"><div style="width:40px;height:40px;box-sizing:border-box;border:5px solid #00B0F1;border-radius:10px"></div><p style="font-size:36px;line-height:1.28;color:#FBFDFF"><b>TecnoTips:</b> Ganale al sillón.</p></div>
+<div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:24px"><div style="width:40px;height:40px;box-sizing:border-box;border:5px solid #00B0F1;border-radius:10px"></div><p style="font-size:36px;line-height:1.28;color:#FBFDFF"><b>TikTok de TecnoTips:</b> cuenta nueva si la actual no se recupera.</p></div>
+</div>
+<div class="sube d2" style="background:#E9F3FA;border-radius:36px;padding:36px 50px;box-sizing:border-box;display:flex;flex-direction:column;gap:24px">
+<h3 style="font-size:44px;color:#0F6DB4">Para completar con ustedes</h3>
+<div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:24px"><div style="width:40px;height:40px;box-sizing:border-box;border:5px solid #0F6DB4;border-radius:10px"></div><p style="font-size:36px;line-height:1.28">Qué productos nuevos de TecnoTips entran y cuáles van primero.</p></div>
+<div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:24px"><div style="width:40px;height:40px;box-sizing:border-box;border:5px solid #0F6DB4;border-radius:10px"></div><p style="font-size:36px;line-height:1.28">Qué día los reciben los creadores (antes del 11 de enero).</p></div>
+<div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:24px"><div style="width:40px;height:40px;box-sizing:border-box;border:5px solid #0F6DB4;border-radius:10px"></div><p style="font-size:36px;line-height:1.28">Quién escribe las notas del blog de Seklou.</p></div>
+<div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:24px"><div style="width:40px;height:40px;box-sizing:border-box;border:5px solid #0F6DB4;border-radius:10px"></div><p style="font-size:36px;line-height:1.28">Cada mes: cómo van las ventas (sin montos), consultas y afiliados.</p></div>
+</div>
+</div>
+<div class="fragment v-sube" style="background:#00B0F1;border-radius:36px;padding:36px 50px;box-sizing:border-box"><p style="font-size:44px;line-height:1.25;font-weight:700;color:#0E2A47">Próxima reunión: 27 o 28 de enero, con todo febrero listo para ver.</p></div>
+</section>
+</main>
+<nav id="barra" aria-label="Controles">
+<button type="button" id="ant" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<span id="cuenta" aria-live="polite">1 / 34</span>
+<button type="button" id="sig" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<button type="button" id="ver" aria-label="Ver todas las placas"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<button type="button" id="full" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+<div id="indice" role="dialog" aria-label="Todas las placas"><div>
+<h4>Inicio</h4>
+<button type="button" data-ir="0"><i>1</i>Enero a marzo 2027</button>
+<button type="button" data-ir="1"><i>2</i>Hoy vemos cuatro cosas</button>
+<button type="button" data-ir="2"><i>3</i>Primero ustedes: ¿qué quieren lograr en 2027?</button>
+<h4>Seklou</h4>
+<button type="button" data-ir="3"><i>4</i>Lo vemos en cinco pasos</button>
+<button type="button" data-ir="4"><i>5</i>En 2026, los videos de Seklou en Instagram se vieron 63.872 veces</button>
+<button type="button" data-ir="5"><i>6</i>En noviembre cambiamos el plan y la gente empezó a participar</button>
+<button type="button" data-ir="6"><i>7</i>Dos cosas funcionaron mejor que el resto</button>
+<button type="button" data-ir="7"><i>8</i>Lo que mata es la humedad.</button>
+<button type="button" data-ir="8"><i>9</i>En esta casa, no.</button>
+<button type="button" data-ir="9"><i>10</i>Esa es la campaña: una sola frase que dice el problema y la solución</button>
+<button type="button" data-ir="10"><i>11</i>Cada mes tiene una tarea, y cada una prepara la siguiente</button>
+<button type="button" data-ir="11"><i>12</i>Mostramos el problema</button>
+<button type="button" data-ir="12"><i>13</i>Respondemos las tres dudas que frenan la compra</button>
+<button type="button" data-ir="13"><i>14</i>Preparamos la casa antes de la época más húmeda</button>
+<button type="button" data-ir="14"><i>15</i>Los afiliados llevan la campaña a su propia gente</button>
+<button type="button" data-ir="15"><i>16</i>La persona ve el video y, cuando entra a comprar, encuentra la misma frase</button>
+<button type="button" data-ir="16"><i>17</i>Qué esperamos lograr con Seklou para fines de marzo</button>
+<h4>TecnoTips</h4>
+<button type="button" data-ir="17"><i>18</i>Los mismos cinco pasos</button>
+<button type="button" data-ir="18"><i>19</i>En 2026, los videos de TecnoTips en Instagram se vieron 77.956 veces</button>
+<button type="button" data-ir="19"><i>20</i>Lo que mejor funcionó fue el boxeo</button>
+<button type="button" data-ir="20"><i>21</i>Este verano, en tu casa, a tres rounds</button>
+<button type="button" data-ir="21"><i>22</i>Ganale al sillón</button>
+<button type="button" data-ir="22"><i>23</i>Esa es la campaña: el rival es el sillón y se le gana en casa</button>
+<button type="button" data-ir="23"><i>24</i>Cada round tiene una tarea, y cada una prepara la siguiente</button>
+<button type="button" data-ir="24"><i>25</i>Round 1: que arranquen</button>
+<button type="button" data-ir="25"><i>26</i>Round 2: que sumen a alguien</button>
+<button type="button" data-ir="26"><i>27</i>Round 3: que no abandonen</button>
+<button type="button" data-ir="27"><i>28</i>Y todos los domingos, una pregunta en historias</button>
+<button type="button" data-ir="28"><i>29</i>La persona ve el video y termina en la tienda de Mercado Libre</button>
+<button type="button" data-ir="29"><i>30</i>Hay un problema para resolver: TikTok casi no muestra los videos de TecnoTips</button>
+<button type="button" data-ir="30"><i>31</i>Cómo lo resolvemos</button>
+<button type="button" data-ir="31"><i>32</i>Qué esperamos lograr con TecnoTips para fines de marzo</button>
+<h4>Cierre</h4>
+<button type="button" data-ir="32"><i>33</i>Cómo llegamos al 1 de febrero</button>
+<button type="button" data-ir="33"><i>34</i>Qué definimos hoy</button>
+</div><button type="button" id="cerrar">Cerrar</button></div>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),esc=$('#escena'),S=[...esc.querySelectorAll(':scope>section')],N=S.length;
+const menos=matchMedia('(prefers-reduced-motion: reduce)');
+let n=-1,moviendo=null;
+// lo absoluto que está antes del primer bloque de texto va detrás
+S.forEach(s=>{for(const c of s.children){if(/position:\s*absolute/.test(c.getAttribute('style')||'')||c.matches('.logo,.panelmes,.panel')){if(!c.matches('.logo'))c.classList.add('atras')}else break}});
+S.filter(s=>![...s.children].some(c=>!/position:\s*absolute/.test(c.getAttribute('style')||'')&&!c.matches('.logo,.panel'))).forEach(s=>s.querySelectorAll(':scope>.atras').forEach(c=>c.classList.remove('atras')));
+const escala=()=>{esc.style.transform='scale('+Math.min(innerWidth/1920,innerHeight/1080)+')'};
+addEventListener('resize',escala);escala();
+const frag=s=>[...s.querySelectorAll('.fragment')];
+function cuenta(s){s.querySelectorAll('.n').forEach(e=>{const f=e.dataset.v||(e.dataset.v=e.textContent),v=+f;if(!v||menos.matches){e.textContent=f;return}
+ const t0=performance.now();(function p(t){const k=Math.min(1,(t-t0)/1200),q=1-Math.pow(1-k,3);e.textContent=k<1?Math.round(v*q):f;if(k<1&&s.classList.contains('activa'))requestAnimationFrame(p);else e.textContent=f})(t0)})}
+function entra(s){s.querySelectorAll('.marco').forEach(m=>{if(!m.firstChild){const i=document.createElement('iframe');i.title='';i.setAttribute('aria-hidden','true');i.srcdoc=m.dataset.doc;m.append(i)}});
+ s.querySelectorAll('video').forEach(v=>{v.muted=true;v.currentTime=0;const p=v.play();p&&p.catch(()=>{})})}
+function deja(s){s.classList.remove('sale','activa');s.querySelectorAll('.marco').forEach(m=>m.replaceChildren());s.querySelectorAll('video').forEach(v=>v.pause());s.getAnimations().forEach(a=>a.cancel())}
+function pasa(a,b,atras){ // la transición la define la placa que se va
+ const d=(atras?b:a).dataset,tipo=d.transition||'fade',est=(d.transitionStyle||'').split(' '),ms=parseInt(est.find(x=>/ms$/.test(x)))||(tipo==='push'?650:450),o={duration:ms,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'};
+ if(menos.matches)return null;const an=[];
+ a.style.zIndex=1;b.style.zIndex=2;
+ if(tipo==='push'&&est.includes('wipe'))an.push(b.animate({clipPath:[atras?'inset(0 0 0 100%)':'inset(0 100% 0 0)','inset(0 0 0 0)']},o));
+ else if(tipo==='push'&&est.includes('uncover')){if(atras)an.push(b.animate({transform:['translateX(-100%)','none']},o));else{a.style.zIndex=2;b.style.zIndex=1;an.push(a.animate({transform:['none','translateX(-100%)']},o))}}
+ else if(tipo==='push'){const x=atras?-100:100;an.push(a.animate({transform:['none',`translateX(${-x}%)`]},o),b.animate({transform:[`translateX(${x}%)`,'none']},o))}
+ else{an.push(b.animate({opacity:[0,1]},o));
+  if(tipo==='magic'){const A=a.querySelector('#sillon'),B=b.querySelector('#sillon');if(A&&B){const l=e=>{const s=e.style;return{x:parseFloat(s.left),y:parseFloat(s.top),w:parseFloat(s.width),h:parseFloat(s.height),r:(s.transform.match(/rotate\([^)]*\)/)||['rotate(0deg)'])[0]}},p=l(A),q=l(B);
+   an.push(B.animate({transform:[`translate(${p.x+p.w/2-q.x-q.w/2}px,${p.y+p.h/2-q.y-q.h/2}px) scale(${p.w/q.w}) ${p.r}`,`translate(0,0) scale(1) ${q.r}`]},{duration:900,easing:'cubic-bezier(.4,0,.2,1)'}));A.style.visibility='hidden';an.push({finished:new Promise(r=>setTimeout(r,920)),fin(){A.style.visibility=''}})}}}
+ return an}
+function ir(k,op={}){k=Math.max(0,Math.min(N-1,k));if(k===n)return;const a=S[n],b=S[k],atras=k<n;
+ if(moviendo){moviendo();moviendo=null}
+ frag(b).forEach(f=>f.classList.toggle('visible',!!op.todo));
+ b.classList.toggle('quieto',!!op.todo);b.classList.add('activa');b.querySelectorAll('.n').forEach(e=>e.dataset.v&&(e.textContent=e.dataset.v));entra(b);if(!op.todo)cuenta(b);
+ n=k;$('#cuenta').textContent=(k+1)+' / '+N;history.replaceState(null,'','#'+(k+1));
+ if(!a)return;a.classList.remove('activa');a.classList.add('sale');
+ const an=op.salto?null:pasa(a,b,atras),fin=()=>{deja(a);a.style.zIndex=b.style.zIndex='';if(an)an.forEach(x=>x.fin?x.fin():x.cancel());moviendo=null};
+ if(!an){fin();return}moviendo=fin;Promise.all(an.map(x=>x.finished)).then(()=>{if(moviendo===fin)fin()}).catch(()=>{})}
+function sig(){const f=frag(S[n]).find(x=>!x.classList.contains('visible'));if(f){S[n].classList.remove('quieto');f.classList.add('visible')}else if(n<N-1)ir(n+1)}
+function ant(){const f=frag(S[n]).filter(x=>x.classList.contains('visible')).pop();if(f)f.classList.remove('visible');else if(n>0)ir(n-1,{todo:1})}
+$('#sig').onclick=sig;$('#ant').onclick=ant;
+const ind=$('#indice'),abre=v=>{ind.classList.toggle('abierto',v);if(v)ind.querySelector(`[data-ir="${n}"]`).focus()};
+$('#ver').onclick=()=>abre(true);$('#cerrar').onclick=()=>abre(false);
+ind.addEventListener('click',e=>{const b=e.target.closest('[data-ir]');if(b){abre(false);ir(+b.dataset.ir,{salto:1})}});
+const fs=$('#full'),de=document.documentElement;if(!de.requestFullscreen)fs.remove();else fs.onclick=()=>document.fullscreenElement?document.exitFullscreen():de.requestFullscreen();
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(ind.classList.contains('abierto')){if(e.key==='Escape')abre(false);return}
+ const enBoton=e.target.closest&&e.target.closest('button');
+ if(['ArrowRight','ArrowDown','PageDown'].includes(e.key)||((e.key===' '||e.key==='Enter')&&!enBoton)){e.preventDefault();sig()}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();ant()}
+ else if(e.key==='Home')ir(0,{salto:1});else if(e.key==='End')ir(N-1,{salto:1});else if(e.key==='f'||e.key==='F')fs.onclick&&fs.onclick()});
+let tx=null,ty=0,toco=0;
+addEventListener('touchstart',e=>{tx=e.touches.length===1?e.touches[0].clientX:null;ty=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{toco=Date.now();if(tx===null||ind.classList.contains('abierto')||e.target.closest('#barra'))return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(visualViewport&&visualViewport.scale>1.05)return;
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))dx<0?sig():ant();else if(Math.abs(dx)<10&&Math.abs(dy)<10)e.changedTouches[0].clientX<innerWidth*.3?ant():sig()},{passive:true});
+addEventListener('click',e=>{if(Date.now()-toco<700||e.target.closest('#barra,#indice'))return;e.clientX<innerWidth*.2?ant():sig()});
+let q;const mueve=()=>{$('#barra').classList.remove('oculta');clearTimeout(q);q=setTimeout(()=>{if(!$('#barra :focus-visible'))$('#barra').classList.add('oculta')},3000)};
+['mousemove','touchstart','keydown'].forEach(v=>addEventListener(v,mueve,{passive:true}));mueve();
+addEventListener('hashchange',()=>{const k=parseInt(location.hash.slice(1));if(k)ir(k-1,{salto:1})});
+const arranca=()=>ir((parseInt(location.hash.slice(1))||1)-1);
+Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]).then(arranca);
+})();
+</script>
+</body>
+</html>
